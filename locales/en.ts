@@ -44,10 +44,12 @@ export const en = {
 
   hero: {
     badge: "MICHELIN Guide Key · 2024 · 2025 · 2026",
-    eyebrow: "Historic boutique hotel · Gringo Gulch, Puerto Vallarta",
-    title: "Serenity and *beauty* come together.",
+    eyebrow: "Gringo Gulch · Historic Puerto Vallarta",
+    title: "BellView Historic *Boutique Hotel*",
     subtitle:
-      "Seven antique suites with king beds, sacred art and views over the Church of Our Lady of Guadalupe, the Sierra Madre and the Pacific. Upstairs, La Cappella serves Italian dinners by candlelight.",
+      "Seven exclusive suites with king beds in a historic house on the hillside of Gringo Gulch, filled with sacred art and antiques, with views over the Parroquia de Guadalupe and the bay.",
+    ctaStay: "Book your stay",
+    ctaSuites: "Discover the suites",
     scroll: "Discover",
   },
 
@@ -107,28 +109,13 @@ export const en = {
         "A few dishes from the current menu. The full menu is in the PDF and on the La Cappella page.",
       reserve: "Reserve a table",
     },
-    policiesTitle: "Before you dine",
-    policies: [
-      {
-        title: "Reservations",
-        text: "We hold your table for 15 minutes after your reservation time.",
-      },
-      {
-        title: "Sunset tables",
-        text: "Terrace tables facing the sunset are assigned in order of arrival.",
-      },
-      { title: "Dress code", text: "Smart casual: elegant, relaxed and comfortable." },
-      {
-        title: "Adults only",
-        text: "La Cappella is an adults-only dining room. Each reservation has a stay of 2 hours 30 minutes.",
-      },
-    ],
     testimonial: {
       quote:
         "Super romantic with views of a giant Cathedral and live music at the restaurant. The ceiling of parts of the restaurant even reminded me of the Sistine Chapel.",
       author: "Sam E.",
       source: "Guest review",
     },
+    pageCta: "Full menus, wine list, dining policies and table reservations are on the La Cappella page.",
     explore: "Explore La Cappella",
   },
 
@@ -289,7 +276,7 @@ export const en = {
     stats: [
       { value: "7", label: "Suites with king beds" },
       { value: "140", label: "Guests for weddings" },
-      { value: "5–11", label: "La Cappella, every night" },
+      { value: "3", label: "Years with the MICHELIN Key" },
     ],
   },
 

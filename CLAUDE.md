@@ -106,9 +106,16 @@ serif editorial. **No usar tonos café, beige oscuro, mostaza ni dorado.**
   (`.btn-light` / `.btn-outline-light`). Nunca vino sobre vino.
 - Overlays de imagen: negro neutro (`from-black/..`), nunca tonos cálidos.
 
+Jerarquía de la home (el dominio es del hotel): **el hotel va primero**. Hero centrado en BellView con
+"Book your stay" → `#reserve`, donde la pestaña **Stay** es la primera y la activa por defecto (Dine es
+la segunda). Orden: Welcome → Suites → Amenities → La Cappella (resumen + botón a `/la-cappella`; las
+políticas del restaurante viven solo en esa página) → Private Dinners → Weddings → Gallery → Gifts →
+Good to Know → Concierge → Find Us. El menú principal sigue ese orden (Suites antes que La Cappella).
+
 Ritmo de fondos: top bar blanca → navbar blanca (sticky) → hero (video) → **franja vino**
-(reservas + distinciones) → white → pearl → white → pearl → white → pearl → white →
-wine-dark (certificados) → white → pearl → white → CTA (foto) → footer wine-dark + barra inferior wine.
+(reservas + distinciones) → Welcome white → Suites pearl → Amenities white → La Cappella pearl →
+Private Dinners white → Weddings pearl → Gallery white → wine-dark (certificados) → white → pearl →
+white → footer wine-dark + barra inferior wine. Al mover una sección, ajustar su fondo para que alterne.
 
 ### Logo
 

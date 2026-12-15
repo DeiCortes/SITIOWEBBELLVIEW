@@ -8,7 +8,7 @@ import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function PrivateDinners({ lang, t }: { lang: Locale; t: Dictionary["privateDinner"] }) {
   return (
-    <section id="private-dinners" aria-labelledby="private-title" className="relative overflow-hidden bg-pearl text-ink">
+    <section id="private-dinners" aria-labelledby="private-title" className="relative overflow-hidden bg-white text-ink">
       <div className="grid lg:grid-cols-2">
         <div className="relative min-h-[26rem] lg:min-h-full">
           <Photo

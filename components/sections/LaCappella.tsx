@@ -21,7 +21,7 @@ export function LaCappella({ lang, t }: { lang: Locale; t: Dictionary["cappella"
   ];
 
   return (
-    <section id="la-cappella" aria-labelledby="cappella-title" className="section bg-white">
+    <section id="la-cappella" aria-labelledby="cappella-title" className="section bg-pearl">
       <div className="container-x">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <SectionHeading id="cappella-title" eyebrow={t.eyebrow} title={t.title} className="lg:col-span-7" />
@@ -76,26 +76,17 @@ export function LaCappella({ lang, t }: { lang: Locale; t: Dictionary["cappella"
           ))}
         </div>
 
-        {/* Policies + testimonial */}
-        <div className="mt-16 grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <h3 className="display text-3xl sm:text-4xl">{t.policiesTitle}</h3>
-            </Reveal>
-            <dl className="mt-8 grid gap-px bg-line sm:grid-cols-2">
-              {t.policies.map((p, i) => (
-                <Reveal key={p.title} delay={i * 60} className="bg-white p-6 sm:p-7">
-                  <dt className="flex items-baseline gap-3">
-                    <span className="font-serif text-lg italic text-wine">0{i + 1}</span>
-                    <span className="text-[0.7rem] font-semibold uppercase tracking-[0.2em]">{p.title}</span>
-                  </dt>
-                  <dd className="mt-3 text-sm leading-relaxed text-ink/85">{p.text}</dd>
-                </Reveal>
-              ))}
-            </dl>
-          </div>
-          <Reveal className="lg:col-span-5" delay={120}>
+        {/* Review + way into the dedicated page (full menus, policies and table booking live there) */}
+        <div className="mt-16 grid gap-10 lg:grid-cols-12 lg:items-center">
+          <Reveal className="lg:col-span-7">
             <Testimonial {...t.testimonial} />
+          </Reveal>
+          <Reveal className="lg:col-span-5" delay={120}>
+            <p className="lead">{t.pageCta}</p>
+            <Link href={cappellaPath(lang)} className="btn btn-outline mt-7">
+              {t.explore}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </Reveal>
         </div>
       </div>

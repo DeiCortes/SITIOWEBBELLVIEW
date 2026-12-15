@@ -22,7 +22,7 @@ const minToday = (el: HTMLInputElement | null) => {
 };
 
 /**
- * Dual reservation widget (dinner via OpenTable / stay via the booking engine).
+ * Dual reservation widget (stay via the booking engine, default tab / dinner via OpenTable).
  * `dineOnly` renders just the OpenTable form, with its own title, CTA and note (La Cappella page).
  */
 export function ReservationWidget({
@@ -34,7 +34,8 @@ export function ReservationWidget({
   t: Dictionary["booking"];
   dineOnly?: { title: string; cta: string; note: string };
 }) {
-  const [tab, setTab] = useState<Tab>("dine");
+  // The hotel leads: Stay is the default tab. `dineOnly` (La Cappella page) always shows the dine form.
+  const [tab, setTab] = useState<Tab>(dineOnly ? "dine" : "stay");
   const [error, setError] = useState<string | null>(null);
   const id = useId();
 
@@ -78,8 +79,8 @@ export function ReservationWidget({
   };
 
   const tabs: Array<{ key: Tab; label: string; Icon: typeof BedDouble }> = [
-    { key: "dine", label: t.tabs.dine, Icon: UtensilsCrossed },
     { key: "stay", label: t.tabs.stay, Icon: BedDouble },
+    { key: "dine", label: t.tabs.dine, Icon: UtensilsCrossed },
   ];
 
   return (

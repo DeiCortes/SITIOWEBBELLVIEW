@@ -36,6 +36,15 @@ export function Hero({ t }: { t: Dictionary }) {
           <p className="mt-6 max-w-xl text-base leading-relaxed text-white/95 [text-shadow:0_1px_14px_rgb(0_0_0/0.55)] sm:text-lg">
             {t.hero.subtitle}
           </p>
+          {/* Hotel first: the primary action opens the stay search (default tab of #reserve). */}
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#reserve" className="btn btn-light">
+              {t.hero.ctaStay}
+            </a>
+            <a href="#suites" className="btn btn-outline-light">
+              {t.hero.ctaSuites}
+            </a>
+          </div>
         </div>
       </div>
     </section>

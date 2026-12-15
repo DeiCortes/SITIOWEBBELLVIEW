@@ -42,10 +42,12 @@ export const es: Dictionary = {
 
   hero: {
     badge: "Llave de la Guía MICHELIN · 2024 · 2025 · 2026",
-    eyebrow: "Hotel boutique histórico · Gringo Gulch, Puerto Vallarta",
-    title: "La serenidad y la *belleza* se encuentran.",
+    eyebrow: "Gringo Gulch · Centro histórico de Puerto Vallarta",
+    title: "BellView, hotel boutique *histórico*",
     subtitle:
-      "Siete suites antiguas con cama King, arte sacro y vistas a la Parroquia de Nuestra Señora de Guadalupe, la Sierra Madre y el Pacífico. En lo alto, La Cappella sirve cenas italianas a la luz de las velas.",
+      "Siete suites exclusivas con cama King en una casa histórica en la ladera de Gringo Gulch, llena de arte sacro y antigüedades, con vistas a la Parroquia de Guadalupe y a la bahía.",
+    ctaStay: "Reserve su estancia",
+    ctaSuites: "Conozca las suites",
     scroll: "Descubrir",
   },
 
@@ -105,28 +107,13 @@ export const es: Dictionary = {
         "Algunos platillos del menú vigente. El menú completo está en el PDF y en la página de La Cappella.",
       reserve: "Reservar mesa",
     },
-    policiesTitle: "Antes de su cena",
-    policies: [
-      {
-        title: "Reservaciones",
-        text: "Guardamos su mesa durante 15 minutos después de la hora reservada.",
-      },
-      {
-        title: "Mesas al atardecer",
-        text: "Las mesas de terraza frente al atardecer se asignan por orden de llegada.",
-      },
-      { title: "Código de vestimenta", text: "Smart casual: elegante, relajado y cómodo." },
-      {
-        title: "Solo adultos",
-        text: "La Cappella es un comedor exclusivo para adultos. Cada reservación tiene una estancia de 2 horas 30 minutos.",
-      },
-    ],
     testimonial: {
       quote:
         "Súper romántico, con vista a una catedral gigante y música en vivo en el restaurante. El techo de algunas partes del restaurante incluso me recordó a la Capilla Sixtina.",
       author: "Sam E.",
       source: "Reseña de huésped (traducida)",
     },
+    pageCta: "Los menús completos, la carta de vinos, las políticas y la reservación de mesa están en la página de La Cappella.",
     explore: "Conozca La Cappella",
   },
 
@@ -286,7 +273,7 @@ export const es: Dictionary = {
     stats: [
       { value: "7", label: "Suites con cama King" },
       { value: "140", label: "Invitados para bodas" },
-      { value: "5–11", label: "La Cappella, cada noche" },
+      { value: "3", label: "Años con la Llave MICHELIN" },
     ],
   },
 

@@ -33,11 +33,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <main id="main">
         <Hero t={t} />
         <BrandBand lang={lang} t={t} />
-        <LaCappella lang={lang} t={t.cappella} />
-        <PrivateDinners lang={lang} t={t.privateDinner} />
+        {/* The hotel leads: story, suites and amenities, then La Cappella and events. */}
         <Welcome lang={lang} t={t.welcome} />
         <Suites lang={lang} t={t.suites} />
         <Amenities lang={lang} t={t.amenities} />
+        <LaCappella lang={lang} t={t.cappella} />
+        <PrivateDinners lang={lang} t={t.privateDinner} />
         <Weddings lang={lang} t={t.weddings} />
         <Gallery lang={lang} t={t.gallery} />
         <GiftCertificates t={t.gifts} />

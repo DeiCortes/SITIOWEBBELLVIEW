@@ -6,8 +6,8 @@ import type { Dictionary, Locale } from "@/lib/i18n";
  * of the home page (so "/en#suites" also works from /en/la-cappella).
  */
 export const mainNav: Array<{ href: `/${string}` | `#${string}`; key: keyof Dictionary["nav"]["links"] }> = [
-  { href: "/la-cappella", key: "laCappella" },
   { href: "#suites", key: "suites" },
+  { href: "/la-cappella", key: "laCappella" },
   { href: "#private-dinners", key: "privateDinners" },
   { href: "#weddings", key: "weddings" },
   { href: "#gallery", key: "gallery" },
