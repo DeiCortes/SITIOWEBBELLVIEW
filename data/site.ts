@@ -37,14 +37,24 @@ export const site = {
    * OpenTable: set `rid` to La Cappella's restaurant ID to deep-link straight into the
    * booking widget. While empty, "Find a table" opens an OpenTable search instead.
    */
-  openTable: { rid: "" },
+  openTable: { rid: "984736" },
 
   /**
-   * Hotel booking engine. Use {checkIn}, {checkOut}, {adults} and {lang} as placeholders, e.g.
-   * "https://booking.example.com/bellview?arrival={checkIn}&departure={checkOut}&adults={adults}&lang={lang}".
-   * While empty, "Check availability" opens a pre-filled WhatsApp message to the concierge.
+   * Hotel booking engine (Direct-Book, as on the current site). Placeholders: {checkIn}, {checkOut},
+   * {adults}, {lang}. If emptied, "Check availability" opens a pre-filled WhatsApp message instead.
    */
-  bookingEngine: { urlTemplate: "" },
+  bookingEngine: {
+    urlTemplate:
+      "https://direct-book.com/properties/bellviewhistorichotelboutiquedirect?locale={lang}&items[0][adults]={adults}&items[0][children]=0&items[0][infants]=0&currency=MXN&checkInDate={checkIn}&checkOutDate={checkOut}&trackPage=yes",
+  },
+
+  social: {
+    instagram: "https://www.instagram.com/bellviewhotelboutique",
+    facebook: "https://www.facebook.com/BellviewHotelBoutique",
+    tiktok: "https://www.tiktok.com/@bellviewhotelboutique",
+  },
+
+  logo: { src: "/logos/bellview-logo.png", width: 102, height: 80 },
 
   dining: {
     times: ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],

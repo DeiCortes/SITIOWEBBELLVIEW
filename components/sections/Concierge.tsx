@@ -14,7 +14,7 @@ export function Concierge({ t }: { t: Dictionary["concierge"] }) {
   ];
 
   return (
-    <section id="concierge" aria-labelledby="concierge-title" className="section bg-cream">
+    <section id="concierge" aria-labelledby="concierge-title" className="section bg-pearl">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">
           <SectionHeading id="concierge-title" eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
@@ -28,7 +28,7 @@ export function Concierge({ t }: { t: Dictionary["concierge"] }) {
                     {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="group flex items-center gap-4"
                   >
-                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-gold/50 text-terracotta transition-colors group-hover:bg-gold group-hover:text-charcoal">
+                    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-wine/50 text-wine transition-colors group-hover:bg-wine group-hover:text-white">
                       <Icon aria-hidden className="size-4" />
                     </span>
                     <span>

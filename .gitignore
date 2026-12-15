@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Original HEVC master of the hero video (site uses the H.264 hero.mp4)
+/public/video/*.mov

@@ -71,8 +71,8 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
   ];
 
   return (
-    <div className="bg-ivory/97 text-charcoal shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] backdrop-blur">
-      <div role="tablist" aria-label={t.label} className="grid grid-cols-2 border-b border-sand">
+    <div className="bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)]">
+      <div role="tablist" aria-label={t.label} className="grid grid-cols-2 border-b border-line lg:flex lg:px-3">
         {tabs.map(({ key, label, Icon }) => {
           const active = tab === key;
           return (
@@ -85,16 +85,16 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
               aria-controls={`${id}-panel-${key}`}
               onClick={() => selectTab(key)}
               className={cn(
-                "relative flex items-center justify-center gap-2 px-3 py-4 text-[0.64rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:text-[0.68rem]",
-                active ? "text-charcoal" : "text-muted hover:text-charcoal",
+                "relative flex items-center justify-center gap-2 px-3 py-4 lg:px-6 text-[0.64rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:text-[0.68rem]",
+                active ? "text-wine" : "text-muted hover:text-wine",
               )}
             >
-              <Icon aria-hidden className={cn("size-4", active ? "text-gold" : "opacity-60")} />
+              <Icon aria-hidden className={cn("size-4", active ? "text-wine" : "opacity-60")} />
               {label}
               <span
                 aria-hidden
                 className={cn(
-                  "absolute inset-x-6 -bottom-px h-0.5 bg-gold transition-transform duration-500 ease-(--ease-luxe)",
+                  "absolute inset-x-6 -bottom-px h-0.5 bg-wine transition-transform duration-500 ease-(--ease-luxe)",
                   active ? "scale-x-100" : "scale-x-0",
                 )}
               />
@@ -103,7 +103,7 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
         })}
       </div>
 
-      <div className="p-6 sm:p-7">
+      <div className="p-6 sm:p-7 lg:px-9 lg:py-7">
         {tab === "dine" ? (
           <form
             role="tabpanel"
@@ -111,6 +111,7 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
             aria-labelledby={`${id}-tab-dine`}
             onSubmit={submitDine}
             noValidate
+            className="lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-x-10"
           >
             <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3">
               <div className="col-span-2 sm:col-span-1">
@@ -166,6 +167,7 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
             aria-labelledby={`${id}-tab-stay`}
             onSubmit={submitStay}
             noValidate
+            className="lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-x-10"
           >
             <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3">
               <div>
@@ -229,14 +231,17 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
 
 function WidgetFooter({ error, note, cta }: { error: string | null; note: string; cta: string }) {
   return (
-    <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <p className={cn("text-xs leading-relaxed", error ? "text-terracotta" : "text-muted")} role={error ? "alert" : undefined}>
-        {error ?? note}
-      </p>
-      <button type="submit" className="btn btn-dark shrink-0">
+    <>
+      <button type="submit" className="btn btn-primary mt-6 w-full sm:w-auto lg:mt-0 lg:min-h-[3.25rem] lg:px-8">
         {cta}
         <ArrowRight aria-hidden className="size-4" />
       </button>
-    </div>
+      <p
+        className={cn("mt-4 text-xs leading-relaxed lg:col-span-2", error ? "font-semibold text-wine" : "text-muted")}
+        role={error ? "alert" : undefined}
+      >
+        {error ?? note}
+      </p>
+    </>
   );
 }

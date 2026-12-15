@@ -7,7 +7,7 @@ import { FindUs } from "@/components/sections/FindUs";
 import { Gallery } from "@/components/sections/Gallery";
 import { GiftCertificates } from "@/components/sections/GiftCertificates";
 import { GoodToKnow } from "@/components/sections/GoodToKnow";
-import { AuthorityStrip, Hero } from "@/components/sections/Hero";
+import { BrandBand, Hero } from "@/components/sections/Hero";
 import { LaCappella } from "@/components/sections/LaCappella";
 import { PrivateDinners } from "@/components/sections/PrivateDinners";
 import { Suites } from "@/components/sections/Suites";
@@ -25,14 +25,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ivory focus:px-4 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-white focus:px-4 focus:py-2"
       >
         {t.nav.skip}
       </a>
       <Header lang={lang} t={{ nav: t.nav, topBar: t.topBar }} />
       <main id="main">
-        <Hero lang={lang} t={t} />
-        <AuthorityStrip t={t.authority} />
+        <Hero t={t} />
+        <BrandBand lang={lang} t={t} />
         <LaCappella lang={lang} t={t.cappella} />
         <PrivateDinners lang={lang} t={t.privateDinner} />
         <Welcome lang={lang} t={t.welcome} />
@@ -45,7 +45,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Concierge t={t.concierge} />
         <FindUs lang={lang} t={t.findUs} />
       </main>
-      <Footer t={t.footer} nav={t.nav} recognition={t.authority.items} />
+      <Footer t={t.footer} recognition={t.authority.items} />
       <StructuredData lang={lang} description={t.meta.description} />
     </>
   );

@@ -1,15 +1,44 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-/** Typographic wordmark. Swap for the official logo (SVG in /public) when available. */
-export function Logo({ tagline, className }: { tagline: string; className?: string }) {
+/**
+ * Official BellView crest from /public/logos/bellview-logo.png.
+ * `variant="light"` turns the wine crest white (for wine backgrounds) with a CSS filter.
+ * Falls back to a typographic wordmark if the file is missing.
+ */
+export function Logo({
+  variant = "default",
+  className,
+  priority = false,
+}: {
+  variant?: "default" | "light";
+  className?: string;
+  priority?: boolean;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <span className={cn("font-serif text-[1.7rem] font-medium", variant === "light" ? "text-white" : "text-wine", className)}>
+        BellView
+      </span>
+    );
+  }
+
   return (
-    <span className={cn("flex flex-col leading-none", className)}>
-      <span className="font-serif text-[1.7rem] font-medium tracking-[0.02em]">
-        Bell<em className="italic">View</em>
-      </span>
-      <span className="mt-1 text-[0.55rem] font-semibold uppercase tracking-[0.32em] opacity-70">
-        {tagline}
-      </span>
-    </span>
+    <Image
+      src={site.logo.src}
+      width={site.logo.width}
+      height={site.logo.height}
+      alt="BellView Hotel Boutique"
+      unoptimized
+      preload={priority}
+      onError={() => setFailed(true)}
+      className={cn("h-14 w-auto", variant === "light" && "brightness-0 invert", className)}
+    />
   );
 }

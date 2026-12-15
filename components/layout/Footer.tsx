@@ -4,7 +4,7 @@ import { site } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
 import type { Dictionary } from "@/lib/i18n";
 
-export function Footer({ t, nav, recognition }: { t: Dictionary["footer"]; nav: Dictionary["nav"]; recognition: string[] }) {
+export function Footer({ t, recognition }: { t: Dictionary["footer"]; recognition: string[] }) {
   const stay = [
     { href: "#suites", label: t.stayLinks.suites },
     { href: "#amenities", label: t.stayLinks.amenities },
@@ -19,10 +19,10 @@ export function Footer({ t, nav, recognition }: { t: Dictionary["footer"]; nav: 
   ];
 
   return (
-    <footer className="bg-charcoal text-ivory/75">
+    <footer className="bg-wine-dark text-white/80">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20">
         <div className="lg:col-span-3">
-          <Logo tagline={nav.tagline} className="text-ivory" />
+          <Logo variant="light" className="h-16" />
           <p className="mt-6 max-w-xs text-sm leading-relaxed">{t.tagline}</p>
         </div>
 
@@ -30,25 +30,25 @@ export function Footer({ t, nav, recognition }: { t: Dictionary["footer"]; nav: 
         <FooterColumn title={t.columns.cappella} links={cappella} className="lg:col-span-2" />
 
         <div className="lg:col-span-4">
-          <h2 className="text-[0.64rem] font-semibold uppercase tracking-[0.26em] text-gold-light">{t.columns.contact}</h2>
+          <h2 className="text-[0.64rem] font-semibold uppercase tracking-[0.26em] text-white">{t.columns.contact}</h2>
           <address className="mt-5 space-y-2 text-sm not-italic leading-relaxed">
             <p>
-              <a href={site.maps.link} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+              <a href={site.maps.link} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 {site.address.line}
               </a>
             </p>
             <p>
-              <a href={site.phone.href} className="hover:text-ivory">
+              <a href={site.phone.href} className="hover:text-white">
                 {site.phone.display}
               </a>
             </p>
             <p>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-ivory">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="hover:text-white">
                 WhatsApp {site.whatsapp.display}
               </a>
             </p>
             <p>
-              <a href={`mailto:${site.email}`} className="break-all hover:text-ivory">
+              <a href={`mailto:${site.email}`} className="break-all hover:text-white">
                 {site.email}
               </a>
             </p>
@@ -56,13 +56,13 @@ export function Footer({ t, nav, recognition }: { t: Dictionary["footer"]; nav: 
         </div>
       </div>
 
-      <div className="border-t border-ivory/10">
+      <div className="bg-wine">
         <div className="container-x flex flex-col gap-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {site.copyrightYear} {site.name}. {t.rights}
           </p>
-          <p className="font-serif text-sm italic text-ivory/55">{recognition.join(" · ")}</p>
-          <a href="#top" className="inline-flex items-center gap-2 uppercase tracking-[0.2em] hover:text-gold-light">
+          <p className="font-serif text-sm italic text-white/70">{recognition.join(" · ")}</p>
+          <a href="#top" className="inline-flex items-center gap-2 uppercase tracking-[0.2em] hover:text-white">
             {t.backToTop}
             <ArrowUp aria-hidden className="size-3.5" />
           </a>
@@ -83,11 +83,11 @@ function FooterColumn({
 }) {
   return (
     <div className={className}>
-      <h2 className="text-[0.64rem] font-semibold uppercase tracking-[0.26em] text-gold-light">{title}</h2>
+      <h2 className="text-[0.64rem] font-semibold uppercase tracking-[0.26em] text-white">{title}</h2>
       <ul className="mt-5 space-y-3 text-sm">
         {links.map((link) => (
           <li key={link.href}>
-            <a href={link.href} className="link-line pb-0.5 hover:text-ivory">
+            <a href={link.href} className="link-line pb-0.5 hover:text-white">
               {link.label}
             </a>
           </li>

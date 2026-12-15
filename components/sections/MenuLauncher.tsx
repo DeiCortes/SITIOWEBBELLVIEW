@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { ArrowUpRight, BookOpen, X } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { menuOrder, menus, type MenuKey } from "@/data/menus";
@@ -23,7 +23,7 @@ export function MenuLauncher({ lang, t }: { lang: Locale; t: Dictionary["cappell
               className="btn btn-sm btn-outline gap-2"
               aria-haspopup="dialog"
             >
-              <BookOpen aria-hidden className="size-3.5 text-terracotta" />
+              <BookOpen aria-hidden className="size-3.5 text-wine" />
               {t.menus[key]}
             </button>
           </li>
@@ -32,16 +32,16 @@ export function MenuLauncher({ lang, t }: { lang: Locale; t: Dictionary["cappell
 
       <Modal open={active !== null} onClose={close} labelledBy="menu-title" className="w-[min(56rem,calc(100%-1.5rem))]">
         {menu && active ? (
-          <div className="grid max-h-[88svh] overflow-hidden bg-ivory text-charcoal md:grid-cols-5">
+          <div className="grid max-h-[88svh] overflow-hidden bg-white text-ink md:grid-cols-5">
             <div className="relative hidden md:col-span-2 md:block">
-              <Image src={menu.image.src} alt={menu.image.alt[lang]} fill sizes="22rem" className="object-cover" />
+              <Photo src={menu.image.src} alt={menu.image.alt[lang]} fill sizes="22rem" className="object-cover" />
             </div>
             <div className="relative overflow-y-auto p-7 sm:p-10 md:col-span-3">
               <button
                 type="button"
                 onClick={close}
                 aria-label={t.menuModal.close}
-                className="absolute right-4 top-4 grid size-10 place-items-center text-muted hover:text-charcoal"
+                className="absolute right-4 top-4 grid size-10 place-items-center text-muted hover:text-ink"
               >
                 <X className="size-5" />
               </button>
@@ -49,7 +49,7 @@ export function MenuLauncher({ lang, t }: { lang: Locale; t: Dictionary["cappell
               <h3 id="menu-title" className="display mt-4 text-4xl sm:text-5xl">
                 {t.menus[active]}
               </h3>
-              <ul className="mt-8 divide-y divide-sand">
+              <ul className="mt-8 divide-y divide-line">
                 {menu.items.map((dish) => (
                   <li key={dish.name} className="py-4">
                     <p className="font-serif text-2xl italic">{dish.name}</p>
@@ -57,7 +57,7 @@ export function MenuLauncher({ lang, t }: { lang: Locale; t: Dictionary["cappell
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 text-xs leading-relaxed text-muted">{t.menuModal.sample}</p>
+              <p className="mt-6 text-xs leading-relaxed text-ink/85">{t.menuModal.sample}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {menu.pdfUrl ? (
                   <a href={menu.pdfUrl[lang]} target="_blank" rel="noopener noreferrer" className="btn btn-outline">

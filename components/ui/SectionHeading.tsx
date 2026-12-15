@@ -18,7 +18,7 @@ export function SectionHeading({
   title: string;
   lead?: string;
   align?: "left" | "center";
-  /** "dark" = section with charcoal background. */
+  /** "dark" = section with a wine background. */
   tone?: "light" | "dark";
   /** id for the <h2>, to be referenced by aria-labelledby. */
   id?: string;
@@ -34,18 +34,18 @@ export function SectionHeading({
         className,
       )}
     >
-      <p className={cn("eyebrow", dark && "text-gold-light")}>{eyebrow}</p>
+      <p className={cn("eyebrow", dark && "text-white")}>{eyebrow}</p>
       <h2
         id={id}
         className={cn(
           "display mt-5 text-[2.6rem] sm:text-5xl lg:text-[3.6rem]",
-          dark ? "text-ivory" : "text-charcoal",
+          dark ? "text-white" : "text-wine",
         )}
       >
-        <Emphasis text={title} emClassName={dark ? "text-gold-light" : "text-terracotta"} />
+        <Emphasis text={title} emClassName={dark ? "text-white" : "text-wine"} />
       </h2>
       {lead ? (
-        <p className={cn("lead mt-6", dark && "text-ivory/70", align === "center" && "mx-auto max-w-2xl")}>
+        <p className={cn("lead mt-6", dark && "text-white/70", align === "center" && "mx-auto max-w-2xl")}>
           {lead}
         </p>
       ) : null}

@@ -19,11 +19,11 @@ export const metadata: Metadata = {
 export default function GlobalNotFound() {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body className="grid min-h-svh place-items-center bg-ivory px-6 text-center">
+      <body className="grid min-h-svh place-items-center bg-white px-6 text-center">
         <main>
           <p className="eyebrow justify-center">404</p>
           <h1 className="display mt-5 text-5xl sm:text-6xl">
-            This page has <em className="text-terracotta">wandered off.</em>
+            This page has <em className="text-wine">wandered off.</em>
           </h1>
           <p className="lead mx-auto mt-5 max-w-md">Esta página no existe. Let us take you back to BellView.</p>
           <div className="mt-10 flex justify-center gap-3">

@@ -77,28 +77,36 @@ locales/
 
 ## Sistema de diseño
 
-Estética: lujo histórico boutique, editorial, romántico y cálido (arquitectura colonial, arte sacro,
-azulejos, atardeceres frente a la Parroquia de Guadalupe).
+Identidad oficial de BellView Hotel Boutique: blanco limpio, rojo vino institucional y tipografía
+serif editorial. **No usar tonos café, beige oscuro, mostaza ni dorado.**
 
-### Paleta (tokens en `app/globals.css` → `@theme`)
+### Paleta institucional (tokens en `app/globals.css` → `@theme`)
 
-| Token            | Hex       | Uso                                                       |
-| ---------------- | --------- | --------------------------------------------------------- |
-| `ivory`          | `#FAF7F2` | Fondo principal                                           |
-| `cream`          | `#F3EDE4` | Fondo alterno de secciones                                |
-| `sand`           | `#E6DCCD` | Bordes, divisores, líneas de campos                       |
-| `charcoal`       | `#1C1917` | Texto principal, secciones nocturnas, footer              |
-| `muted`          | `#6B625A` | Texto secundario sobre fondos claros                      |
-| `gold`           | `#B48A5A` | Acento: botón primario, iconos, ornamentos                |
-| `gold-light`     | `#D3B48C` | Acentos y cursivas sobre fondos oscuros                   |
-| `terracotta`     | `#9A6B3E` | Eyebrows, cursivas enfáticas y hover sobre fondos claros  |
+| Token        | Hex       | Uso                                                                      |
+| ------------ | --------- | ------------------------------------------------------------------------ |
+| `wine`       | `#6E1418` | Color de marca: botones primarios, títulos, navegación, acentos, franjas |
+| `wine-dark`  | `#520E11` | Hover, franjas oscuras (certificados, footer)                            |
+| `blush`      | `#F6EEEE` | Fondo muy tenue para iconos                                              |
+| `white`      | `#FFFFFF` | Fondo principal, navbar, texto sobre video o franjas vino                |
+| `pearl`      | `#FAF8F7` | Fondo de bloques secundarios                                             |
+| `line`       | `#E9E4E3` | Divisores, bordes, subrayado de campos                                   |
+| `ink`        | `#1F1F1F` | Párrafos de lectura                                                      |
+| `muted`      | `#5C5757` | Etiquetas y texto secundario pequeño                                     |
 
-Contraste: `gold` sobre ivory no alcanza AA para texto pequeño; para texto chico sobre fondo
-claro usar `terracotta` o `muted`. `gold` es para iconos, botones (con texto charcoal) y decoración.
+- `.display` (títulos serif) es vino por defecto; sobre fondos vino o video añadir `text-white`.
+- Sobre `bg-wine` / `bg-wine-dark` todo el texto, iconos y botones van en blanco
+  (`.btn-light` / `.btn-outline-light`). Nunca vino sobre vino.
+- Overlays de imagen: negro neutro (`from-black/..`), nunca tonos cálidos.
 
-Ritmo de fondos de secciones (alternar para separar): hero (foto) → cream → ivory → charcoal →
-ivory → cream → ivory → cream → ivory → charcoal → ivory → cream → ivory → CTA (foto) → charcoal.
+Ritmo de fondos: top bar blanca → navbar blanca (sticky) → hero (video) → **franja vino**
+(reservas + distinciones) → white → pearl → white → pearl → white → pearl → white →
+wine-dark (certificados) → white → pearl → white → CTA (foto) → footer wine-dark + barra inferior wine.
 
+### Logo
+
+`/public/logos/bellview-logo.png` (escudo con corona, PNG transparente, vino). Se usa con
+`<Logo />` (`components/layout/Logo.tsx`); `variant="light"` lo vuelve blanco con un filtro CSS
+para fondos vino (footer). Si falta el archivo, cae a un logotipo de texto.
 ### Tipografía
 
 - `font-serif` (Cormorant Garamond): títulos (`.display`), cifras, citas, nombres de platillos.
@@ -109,24 +117,26 @@ ivory → cream → ivory → cream → ivory → charcoal → ivory → cream �
 ### Clases de componentes (`@layer components`)
 
 `.container-x` (ancho máx. 82rem), `.section` (padding vertical), `.eyebrow`, `.display`, `.lead`,
-`.btn` + `.btn-primary` | `.btn-dark` | `.btn-outline` | `.btn-outline-light` + `.btn-sm`,
-`.field-label`, `.field-input`, `.link-line` (subrayado animado), `.azulejo` (patrón de azulejo),
+`.btn` + `.btn-primary` (vino) | `.btn-dark` (vino oscuro, estado seleccionado) | `.btn-outline` | `.btn-light` | `.btn-outline-light` + `.btn-sm`,
+`.field-label`, `.field-input`, `.link-line` (subrayado animado), `.azulejo` / `.azulejo-light` (patrón de azulejo),
 `.reveal` (animación al hacer scroll), `.carousel-track`, `.scrollbar-none`, `dialog.modal`.
 
 ### Movimiento
 
 Sutil y rápido: `ease-(--ease-luxe)` (cubic-bezier(0.22,1,0.36,1)), 0.3–0.9s. Entradas con
-`<Reveal>` (IntersectionObserver, una sola vez), zoom lento del hero, hover de imágenes a `scale-105`.
+`<Reveal>` (IntersectionObserver, una sola vez), hover de imágenes a `scale-105`. El video del hero se pausa con reduced motion.
 Todo se desactiva con `prefers-reduced-motion`.
 
 ## Convenciones de código
 
 - Server Components por defecto; `"use client"` solo en componentes con estado o eventos
   (Header, ReservationWidget, MenuLauncher, SuitesCarousel, GalleryGrid, GiftCertificates,
-  ConciergeForm, Modal, Reveal, ConciergeLink).
-- Imágenes siempre con `next/image`, `fill` + `sizes` + `object-cover` dentro de un contenedor
-  con relación de aspecto. La imagen LCP (hero) usa `preload` + `fetchPriority="high"`
-  (`priority` está obsoleto en esta versión).
+  ConciergeForm, Modal, Reveal, ConciergeLink, HeroVideo, Photo, Logo).
+- Fotos siempre con `<Photo>` (`components/ui/Photo.tsx`, envoltorio de `next/image`) con `fill` +
+  `sizes` + `object-cover` dentro de un contenedor con relación de aspecto. Si el archivo no existe
+  muestra un marcador con la ruta esperada. Solo archivos locales de `/public` (no hay
+  `remotePatterns`). `priority` está obsoleto en esta versión: usar `preload`.
+- Hero: `<HeroVideo>` con `/video/hero.mp4` (H.264) y póster `/images/hero/hero-aerial.jpg`.
 - No usar `new Date()` en Server Components (Cache Components lo prohíbe en prerender); las fechas
   "de hoy" se calculan en cliente (ver `minToday` en ReservationWidget). El año del copyright está
   en `data/site.ts`.
@@ -137,14 +147,31 @@ Todo se desactiva con `prefers-reduced-motion`.
   pestañas con roles `tablist`/`tab`/`tabpanel`; radios visuales con `input.sr-only`.
 - Alias de imports: `@/` = raíz del proyecto.
 
+## Medios (`public/`)
+
+```
+public/logos/bellview-logo.png      Escudo oficial
+public/video/hero.mp4               Video del hero (H.264, sin audio, faststart), versionado en git
+public/video/hero.mov               Original HEVC (ignorado por git; Chrome/Firefox en Windows no lo reproducen)
+public/images/hero/                 hero-aerial.jpg (póster del video)
+public/images/hotel/                terrace, balcony, sunset, parroquia-night (+ pendientes: room-service, pool, concierge)
+public/images/lacappella/           terrace-sunset, dining-room, violin, sunset-table, private-dinner(-detail)
+                                    (+ pendientes: dish, menu-dinner, menu-wine, menu-cocktails, menu-desserts, menu-special)
+public/images/suites/               suite-1.jpg … suite-7.jpg (pendientes)
+public/images/weddings/             ceremony, reception, couple, details (pendientes)
+public/images/gallery/              gallery-01.jpg … gallery-07.jpg (pendientes)
+```
+
+Las fotos existentes son fotogramas extraídos de `hero.mov`. Para convertir un video nuevo:
+`ffmpeg -i entrada.mov -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart public/video/hero.mp4`.
+
 ## Integraciones
 
-- **OpenTable** (`data/site.ts → openTable.rid`): con `rid` vacío, "Find a table" abre una
-  búsqueda en OpenTable con fecha/hora/personas. Con el ID del restaurante, abre su widget directo.
-- **Motor de reservas del hotel** (`bookingEngine.urlTemplate`, placeholders `{checkIn}`,
-  `{checkOut}`, `{adults}`, `{lang}`): con plantilla vacía, "Check availability" abre WhatsApp
-  con las fechas prellenadas.
-- **Concierge → WhatsApp**: el formulario arma el mensaje y abre
+- **OpenTable**: `site.openTable.rid = "984736"` (La Cappella). "Find a table" abre el widget con
+  fecha, hora y personas. Con `rid` vacío abriría una búsqueda en OpenTable.
+- **Motor de reservas**: Direct-Book (`site.bookingEngine.urlTemplate`, placeholders `{checkIn}`,
+  `{checkOut}`, `{adults}`, `{lang}`). Con plantilla vacía, "Check availability" abre WhatsApp.
+- **Redes**: `site.social` (Instagram, Facebook, TikTok) → `components/ui/SocialIcons.tsx`.- **Concierge → WhatsApp**: el formulario arma el mensaje y abre
   `https://wa.me/523223043311?text=...`; alternativa por `mailto:vipservice@bellviewhotelboutique.com`.
 - **Preselección del Concierge**: cualquier botón puede usar `<ConciergeLink category="..." notes="...">`
   (o `presetConcierge()` de `lib/concierge.ts`). Categorías: `dinner`, `privateDinner`, `stay`,
@@ -155,12 +182,11 @@ Todo se desactiva con `prefers-reduced-motion`.
 
 ## Contenido pendiente de reemplazar
 
-1. Fotos: todas en `data/media.ts` (placeholders de Unsplash). Poner archivos en
-   `/public/images/...`, cambiar `src` y actualizar `alt` EN/ES. Al terminar, eliminar
-   `images.remotePatterns` de `next.config.ts`.
+1. Fotos pendientes (ver "Medios"): suites, bodas, galería, room service, alberca, concierge,
+   platillo y fotos de menús. Copiarlas con el nombre indicado o cambiar `src` en `data/media.ts`
+   y actualizar `alt` EN/ES.
 2. Nombres y descripciones reales de las 7 suites (`locales/*.ts → suites.items`) y su vista
    (`data/suites.ts`).
 3. Reseñas reales (`cappella.testimonial`, `weddings.testimonial`), entre corchetes hoy.
 4. Menús reales (PDF o enlace) en `data/menus.ts`.
-5. OpenTable `rid` y URL del motor de reservas en `data/site.ts`.
-6. Logo oficial (hoy es un logotipo tipográfico en `components/layout/Logo.tsx`).
+5. Logo en mayor resolución o SVG (el PNG actual mide 102×80 px).

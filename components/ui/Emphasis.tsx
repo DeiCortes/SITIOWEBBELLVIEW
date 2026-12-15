@@ -11,7 +11,7 @@ export function Emphasis({ text, emClassName }: { text: string; emClassName?: st
     <>
       {parts.map((part, i) =>
         i % 2 === 1 ? (
-          <em key={i} className={cn("font-serif italic", emClassName ?? "text-terracotta")}>
+          <em key={i} className={cn("font-serif italic", emClassName ?? "text-wine")}>
             {part}
           </em>
         ) : (

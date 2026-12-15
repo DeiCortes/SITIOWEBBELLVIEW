@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
 import { gallery, type GalleryCategory } from "@/data/media";
@@ -55,7 +55,7 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
             onClick={() => setFilter(key)}
             className={cn(
               "btn btn-sm shrink-0",
-              filter === key ? "btn-dark" : "btn-outline text-charcoal",
+              filter === key ? "btn-dark" : "btn-outline",
             )}
           >
             {t.filters[key]}
@@ -76,15 +76,15 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
               aria-label={fmt(t.open, { alt: item.alt[lang] })}
               className={cn("group relative block w-full overflow-hidden", shapeClass[item.shape])}
             >
-              <Image
+              <Photo
                 src={item.src}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                 className="object-cover transition-transform duration-[1.2s] ease-(--ease-luxe) group-hover:scale-105"
               />
-              <span className="absolute inset-0 bg-charcoal/0 transition-colors duration-500 group-hover:bg-charcoal/25" />
-              <span className="absolute bottom-3 left-3 translate-y-2 text-left text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+              <span className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/25" />
+              <span className="absolute bottom-3 left-3 translate-y-2 text-left text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-white opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                 {t.filters[item.category]}
               </span>
             </button>
@@ -94,22 +94,22 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
 
       <Modal open={active !== null} onClose={close} labelledBy="lightbox-caption" className="h-svh w-screen">
         {active && current !== null ? (
-          <div className="relative flex h-full w-full flex-col text-ivory">
+          <div className="relative flex h-full w-full flex-col text-white">
             <div className="flex items-center justify-between px-4 py-3 sm:px-6">
-              <p className="text-xs tabular-nums tracking-[0.2em] text-ivory/70">
+              <p className="text-xs tabular-nums tracking-[0.2em] text-white/70">
                 {fmt(t.counter, { current: current + 1, total: items.length })}
               </p>
               <button
                 type="button"
                 onClick={close}
                 aria-label={t.close}
-                className="grid size-11 place-items-center hover:text-gold-light"
+                className="grid size-11 place-items-center hover:text-white"
               >
                 <X className="size-6" />
               </button>
             </div>
             <div className="relative flex-1" onClick={close}>
-              <Image
+              <Photo
                 key={active.src}
                 src={active.src}
                 alt={active.alt[lang]}
@@ -127,7 +127,7 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
                   type="button"
                   onClick={() => go(-1)}
                   aria-label={t.prev}
-                  className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-charcoal/50 hover:bg-charcoal sm:left-6"
+                  className="absolute left-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-black/40 hover:bg-wine sm:left-6"
                 >
                   <ChevronLeft className="size-6" />
                 </button>
@@ -135,7 +135,7 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
                   type="button"
                   onClick={() => go(1)}
                   aria-label={t.next}
-                  className="absolute right-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-charcoal/50 hover:bg-charcoal sm:right-6"
+                  className="absolute right-2 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-black/40 hover:bg-wine sm:right-6"
                 >
                   <ChevronRight className="size-6" />
                 </button>

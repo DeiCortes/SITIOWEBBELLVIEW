@@ -69,7 +69,7 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate className="bg-ivory p-6 shadow-[0_30px_70px_-40px_rgb(28_25_23/0.45)] sm:p-10">
+    <form onSubmit={onSubmit} noValidate className="bg-white p-6 shadow-[0_30px_70px_-40px_rgb(31_31_31/0.45)] sm:p-10">
       <fieldset>
         <legend className="field-label">{t.categoryLabel}</legend>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -77,7 +77,7 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
             <label
               key={key}
               className={cn(
-                "btn btn-sm cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold",
+                "btn btn-sm cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-wine",
                 category === key ? "btn-dark" : "btn-outline",
               )}
             >
@@ -133,7 +133,7 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
       </div>
 
       {error ? (
-        <p role="alert" className="mt-6 text-sm text-terracotta">
+        <p role="alert" className="mt-6 text-sm text-wine">
           {t.error}
         </p>
       ) : null}
@@ -145,7 +145,7 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
         </button>
         <p className="text-sm text-muted">
           {t.emailFallback}{" "}
-          <a href={mailtoUrl(subject, message)} className="link-line pb-0.5 font-semibold text-charcoal">
+          <a href={mailtoUrl(subject, message)} className="link-line pb-0.5 font-semibold text-ink">
             {t.emailLink}
           </a>
         </p>

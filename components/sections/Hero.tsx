@@ -1,71 +1,64 @@
-import Image from "next/image";
-import { ChevronDown, KeyRound } from "lucide-react";
+import { KeyRound } from "lucide-react";
 import { Emphasis } from "@/components/ui/Emphasis";
+import { HeroVideo } from "@/components/sections/HeroVideo";
 import { ReservationWidget } from "@/components/sections/ReservationWidget";
 import { media } from "@/data/media";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
-export function Hero({ lang, t }: { lang: Locale; t: Dictionary }) {
+export function Hero({ t }: { t: Dictionary }) {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-charcoal text-ivory">
-      <Image
-        src={media.hero.src}
-        alt={media.hero.alt[lang]}
-        fill
-        preload
-        fetchPriority="high"
-        sizes="100vw"
-        className="-z-20 animate-slow-zoom object-cover"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-b from-charcoal/75 via-charcoal/35 to-charcoal/95"
-      />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-r from-charcoal/70 via-transparent to-transparent" />
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden bg-wine-dark text-white"
+    >
+      <HeroVideo src={media.hero.video} poster={media.hero.poster.src} />
+      {/* Subtle readability gradients: bottom and left only, the aerial view stays clear */}
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-linear-to-t from-black/60 via-black/20 to-transparent" />
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 w-2/3 bg-linear-to-r from-black/35 to-transparent" />
 
-      <div className="container-x grid min-h-svh items-end gap-10 pb-10 pt-36 lg:grid-cols-12 lg:gap-12 lg:pb-16 lg:pt-44">
-        <div className="animate-fade-up lg:col-span-7">
-          <p className="inline-flex items-center gap-2.5 border border-gold/50 bg-charcoal/30 px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-gold-light backdrop-blur-sm">
+      <div className="container-x flex min-h-[calc(100svh-7.5rem)] flex-col justify-end pb-12 pt-24 lg:pb-16">
+        <div className="max-w-3xl animate-fade-up">
+          <p className="inline-flex items-center gap-2.5 bg-wine px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-white shadow-lg">
             <KeyRound aria-hidden className="size-3.5" />
             {t.hero.badge}
           </p>
-          <p className="mt-8 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-ivory/75">
+          <p className="mt-7 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.5)]">
             {t.hero.eyebrow}
           </p>
-          <h1 id="hero-title" className="display mt-5 text-[3.2rem] sm:text-7xl lg:text-[5.6rem]">
-            <Emphasis text={t.hero.title} emClassName="text-gold-light" />
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">{t.hero.subtitle}</p>
-          <a
-            href="#authority"
-            className="mt-10 hidden items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.24em] text-ivory/70 hover:text-gold-light lg:inline-flex"
+          <h1
+            id="hero-title"
+            className="display mt-4 text-[3.1rem] text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.35)] sm:text-7xl lg:text-[5.4rem]"
           >
-            <ChevronDown aria-hidden className="size-4 animate-bounce" />
-            {t.hero.scroll}
-          </a>
-        </div>
-
-        <div id="reserve" className="animate-fade-up [animation-delay:200ms] lg:col-span-5">
-          <ReservationWidget lang={lang} t={t.booking} />
+            <Emphasis text={t.hero.title} emClassName="text-white" />
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/95 [text-shadow:0_1px_14px_rgb(0_0_0/0.55)] sm:text-lg">
+            {t.hero.subtitle}
+          </p>
         </div>
       </div>
     </section>
   );
 }
 
-export function AuthorityStrip({ t }: { t: Dictionary["authority"] }) {
+/** Solid wine brand band right below the hero: reservations widget + recognitions. */
+export function BrandBand({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
-    <section id="authority" aria-label={t.label} className="border-b border-sand bg-cream">
-      <div className="container-x flex flex-col items-center gap-4 py-7 text-center md:flex-row md:justify-center md:gap-8">
-        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-muted">{t.label}</p>
-        <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-          {t.items.map((item, i) => (
-            <li key={item} className="flex items-center gap-6">
-              {i > 0 ? <span aria-hidden className="size-1.5 rotate-45 bg-gold" /> : null}
-              <span className="font-serif text-xl italic text-charcoal sm:text-2xl">{item}</span>
-            </li>
-          ))}
-        </ul>
+    <section id="reserve" aria-label={t.booking.label} className="relative overflow-hidden bg-wine text-white">
+      <div aria-hidden className="azulejo-light absolute inset-0 opacity-[0.06]" />
+      <div className="container-x relative py-10 lg:py-12">
+        <ReservationWidget lang={lang} t={t.booking} />
+        <div id="authority" className="mt-8 flex flex-col items-center gap-3 text-center md:flex-row md:justify-center md:gap-8">
+          <p className="text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-white/70">{t.authority.label}</p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {t.authority.items.map((item, i) => (
+              <li key={item} className="flex items-center gap-6">
+                {i > 0 ? <span aria-hidden className="size-1.5 rotate-45 bg-white/60" /> : null}
+                <span className="font-serif text-xl italic sm:text-2xl">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
