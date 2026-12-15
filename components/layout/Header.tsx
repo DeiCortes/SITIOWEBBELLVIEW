@@ -95,7 +95,7 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | 
                   <Link
                     href={navHref(item.href, lang)}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className="link-line mx-3.5 whitespace-nowrap pb-0.5 font-serif text-[1.15rem] text-wine aria-[current=page]:italic 2xl:mx-4"
+                    className="link-line mx-3.5 whitespace-nowrap pb-0.5 font-sans text-[0.98rem] tracking-[0.01em] text-wine aria-[current=page]:font-medium 2xl:mx-4"
                   >
                     {t.nav.links[item.key]}
                   </Link>
@@ -142,7 +142,7 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | 
                     href={navHref(item.href, lang)}
                     onClick={closeMenu}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className="block py-4 font-serif text-3xl text-wine aria-[current=page]:italic"
+                    className="block py-4 font-sans text-2xl text-wine aria-[current=page]:font-medium"
                   >
                     {t.nav.links[item.key]}
                   </Link>

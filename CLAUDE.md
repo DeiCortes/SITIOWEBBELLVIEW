@@ -13,7 +13,10 @@ restaurante (`/en/la-cappella`, `/es/la-cappella`).
 - **React 19.3**, **TypeScript** estricto
 - **Tailwind CSS 4.3** (configuración en CSS con `@theme`, sin `tailwind.config`)
 - **lucide-react** para iconografía
-- Fuentes vía `next/font/google`: Cormorant Garamond (serif) + Plus Jakarta Sans (sans)
+- Tipografías oficiales en `app/fonts.ts`: Baskerville (serif, cargada como `Baskervville` de Google) +
+  Futura PT Book (sans; mientras no haya archivos con licencia la sustituye `Jost` de Google bajo la
+  misma variable `--font-futura-pt`; el bloque `next/font/local` para `app/fonts/FuturaPT-*.woff2` está
+  comentado ahí)
 
 Esta versión de Next.js tiene APIs distintas a versiones anteriores: consultar
 `node_modules/next/dist/docs/` antes de usar una API nueva (ver AGENTS.md).
@@ -125,9 +128,11 @@ Wix; `bellview-logo.png` de 102×80 queda como respaldo; ruta y tamaño en `site
 para fondos vino (footer). Si falta el archivo, cae a un logotipo de texto.
 ### Tipografía
 
-- `font-serif` (Cormorant Garamond): títulos (`.display`), cifras, citas, nombres de platillos.
+- `font-serif` (Baskerville, `--font-baskerville`): títulos (`.display`), cifras editoriales, citas,
+  nombres de suites y platillos.
   Cursiva para enfatizar palabras clave.
-- `font-sans` (Plus Jakarta Sans): cuerpo, UI, botones.
+- `font-sans` (Futura PT Book, `--font-futura-pt`): cuerpo, navegación, botones, etiquetas, precios,
+  fechas y formularios. Su x-height es baja: no bajar el cuerpo de lectura de ~0.95rem.
 - Eyebrows / etiquetas: sans, 0.62–0.7rem, mayúsculas, `tracking` 0.16–0.28em, peso 600.
 
 ### Clases de componentes (`@layer components`)

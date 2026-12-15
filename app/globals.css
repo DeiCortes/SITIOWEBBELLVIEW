@@ -30,8 +30,9 @@
 }
 
 @theme inline {
-  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Official typefaces (app/fonts.ts): Baskerville for titles, Futura PT Book for text and UI */
+  --font-serif: var(--font-baskerville), Baskerville, "Baskerville Old Face", Georgia, serif;
+  --font-sans: var(--font-futura-pt), "Futura PT", Futura, "Century Gothic", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ── Base ────────────────────────────────────────────────────────────────── */
@@ -120,7 +121,7 @@
   }
 
   .lead {
-    font-size: 1.0625rem;
+    font-size: 1.125rem; /* Futura's small x-height reads smaller than other sans at the same size */
     line-height: 1.75;
     color: var(--color-ink);
     text-wrap: pretty;

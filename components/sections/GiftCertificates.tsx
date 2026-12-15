@@ -83,7 +83,7 @@ export function GiftCertificates({ t }: { t: Dictionary["gifts"] }) {
                 </div>
                 <Gift aria-hidden className="size-6 text-wine" strokeWidth={1.3} />
               </div>
-              <p className="relative font-serif text-6xl text-wine sm:text-7xl" aria-live="polite">
+              <p className="relative font-sans text-6xl font-light tabular-nums text-wine sm:text-7xl" aria-live="polite">
                 {label}
                 <span className="ml-2 align-top text-sm font-sans font-semibold tracking-[0.2em] text-muted">USD</span>
               </p>

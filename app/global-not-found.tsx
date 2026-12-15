@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
-});
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
 
 export const metadata: Metadata = {
   title: "Page not found · BellView",
@@ -18,7 +11,7 @@ export const metadata: Metadata = {
 /** 404 for any URL outside /en and /es (bypasses the [lang] layout). */
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={fontVariables}>
       <body className="grid min-h-svh place-items-center bg-white px-6 text-center">
         <main>
           <p className="eyebrow justify-center">404</p>

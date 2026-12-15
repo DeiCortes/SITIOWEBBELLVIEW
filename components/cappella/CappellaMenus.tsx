@@ -92,12 +92,12 @@ export function CappellaMenus({
                         {dish.price ? (
                           <>
                             <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-line" />
-                            <p className="shrink-0 font-serif text-lg text-wine">${dish.price}</p>
+                            <p className="shrink-0 font-sans text-base font-medium tabular-nums text-wine">${dish.price}</p>
                           </>
                         ) : null}
                       </div>
                       {dish.description ? (
-                        <p className="mt-1.5 text-sm leading-relaxed text-ink/75">{dish.description[lang]}</p>
+                        <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink/80">{dish.description[lang]}</p>
                       ) : null}
                     </li>
                   ))}
