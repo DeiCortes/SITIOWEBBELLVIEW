@@ -104,7 +104,7 @@ export const en = {
       pdf: "View full menu (PDF)",
       external: "Open full menu",
       sample:
-        "Sample selection. The menu changes with the seasons; dishes and prices are confirmed at the restaurant.",
+        "A few dishes from the current menu. The full menu is in the PDF and on the La Cappella page.",
       reserve: "Reserve a table",
     },
     policiesTitle: "Before you dine",
@@ -120,15 +120,147 @@ export const en = {
       { title: "Dress code", text: "Smart casual: elegant, relaxed and comfortable." },
       {
         title: "Adults only",
-        text: "La Cappella is an adults-only dining room. Tables are held for 2.5 hours.",
+        text: "La Cappella is an adults-only dining room. Each reservation has a stay of 2 hours 30 minutes.",
       },
     ],
     testimonial: {
       quote:
-        "[Placeholder review: replace with a real guest quote.] The violin, the bells and the sunset over the bay. An evening we will remember for years.",
-      author: "[Guest name]",
-      source: "OpenTable",
+        "Super romantic with views of a giant Cathedral and live music at the restaurant. The ceiling of parts of the restaurant even reminded me of the Sistine Chapel.",
+      author: "Sam E.",
+      source: "Guest review",
     },
+    explore: "Explore La Cappella",
+  },
+
+  /** Dedicated restaurant page: /[lang]/la-cappella */
+  cappellaPage: {
+    meta: {
+      title: "La Cappella Restaurant · Fine Italian Dining in Puerto Vallarta | BellView",
+      description:
+        "Italian and international cuisine by Chef Erick Oliva, live violin every night and unobstructed sunset views of the Church of Our Lady of Guadalupe. Adults only, open daily 5–11 PM.",
+    },
+    hero: {
+      eyebrow: "La Cappella · Fine Italian & international cuisine",
+      title: "Sunset, violins and *Italian cuisine* above the bells.",
+      lead:
+        "An open-air dining room high above Gringo Gulch, facing the crown of the Church of Our Lady of Guadalupe and the Bay of Banderas. One of the most romantic restaurants in Puerto Vallarta.",
+      facts: ["Open daily · 5–11 PM", "Live violin every night", "Adults only"],
+      awardsLabel: "Recognised by",
+      awards: {
+        michelin: "MICHELIN Guide",
+        opentable: "OpenTable Diners' Choice 2025",
+        tripadvisor: "Tripadvisor Travellers' Choice 2024",
+      },
+    },
+    reserve: {
+      title: "Reserve your table",
+      note: "Online reservations from 5:00 to 9:30 PM through OpenTable. Parties of 7 or more, please contact our concierge.",
+      cta: "Reserve a table",
+    },
+    experience: {
+      eyebrow: "The experience",
+      title: "Old-world charm, *a modern Italian kitchen.*",
+      paragraphs: [
+        "La Cappella offers Italian and international cuisine in a sophisticated, open-air setting. Chef Erick Oliva's kitchen pairs Italian technique with the best of Mexican produce: handmade pasta, seafood from the bay, prime cuts and a pastry kitchen with its own sugar-free creations.",
+        "Every evening a live violin accompanies dinner while the sun sets over the Pacific and the crown of the Guadalupe church lights up, close enough to almost touch. To keep the atmosphere intimate and quiet for couples and anniversaries, La Cappella is an adults-only restaurant.",
+      ],
+      chefName: "Chef Erick Oliva",
+      chefRole: "Executive Chef, La Cappella",
+      pillars: [
+        { title: "Italian & international", text: "Antipasti, handmade pastas, seafood and the chef's specialities." },
+        { title: "Live violin", text: "Music at the table every night of the week." },
+        { title: "Adults only", text: "An intimate, quiet room designed for couples." },
+        { title: "Unobstructed views", text: "The Guadalupe crown, the old town and the Bay of Banderas." },
+      ],
+    },
+    menus: {
+      eyebrow: "The menus",
+      title: "Five menus, *one unforgettable evening.*",
+      tablistLabel: "La Cappella menus",
+      prices: "Prices in Mexican pesos (MXN). Menus change with the seasons: the PDF always has the current version.",
+      pdf: "View full menu (PDF)",
+      winePortal: "Explore our wine portal",
+      reserve: "Reserve a table",
+    },
+    privateDinner: {
+      eyebrow: "Private dinners & intimate celebrations",
+      title: "Proposals, anniversaries, *just the two of you.*",
+      lead:
+        "A private terrace facing the Parroquia, a five-course tasting menu by Chef Erick Oliva and personal service for four hours. We prepare candles, roses, music and every detail you imagine.",
+      bullets: [
+        "Five-course tasting menu",
+        "Private terrace for four hours",
+        "Marriage proposals and anniversaries",
+        "Candles, roses and live music on request",
+      ],
+      cta: "Plan it on WhatsApp",
+      contact: "Concierge WhatsApp · 322 304 3311",
+      message: "Hello BellView Concierge, I would like to plan a private dinner at La Cappella.",
+    },
+    policies: {
+      eyebrow: "Important information",
+      title: "Before you *dine.*",
+      items: [
+        { title: "Hours", text: "Open daily from 5:00 to 11:00 PM. Online reservations from 5:00 to 9:30 PM." },
+        { title: "Reservations", text: "All tables require a prior reservation, especially at sunset (5–7 PM) and in high season." },
+        { title: "Dress code", text: "Smart casual. Please, no swimwear, beach sandals or tank tops." },
+        { title: "Grace period", text: "We hold reservations for 15 minutes. Arrive on time so you don't miss the sunset." },
+        { title: "Sunset tables", text: "Tables are assigned in order of arrival; we cannot guarantee a specific table in advance." },
+        { title: "Time limit", text: "Each reservation has a stay of 2 hours and 30 minutes." },
+        { title: "Adults only", text: "To keep the room intimate and quiet, we cannot accommodate children or infants." },
+        { title: "Pets", text: "Pets are not permitted in the dining area. Certified service animals are welcome with prior notice." },
+        { title: "Noise", text: "Excessive noise that affects other diners' experience is not permitted." },
+      ],
+    },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        {
+          q: "What is the dress code at La Cappella?",
+          a: "Smart casual. We kindly ask guests to avoid swimwear, beach sandals, sportswear or tank tops. Many couples dress up for anniversaries and special date nights.",
+        },
+        {
+          q: "Is there a good view of the sunset?",
+          a: "Yes. Our open-air dining room faces the Pacific sunset with unobstructed views of the Church of Our Lady of Guadalupe and downtown Puerto Vallarta.",
+        },
+        {
+          q: "Is La Cappella suitable for a romantic occasion or anniversary?",
+          a: "Absolutely. It is an adults-only restaurant with live violin music every evening, and our concierge can arrange a private dinner on its own terrace.",
+        },
+        {
+          q: "How do I get to the restaurant?",
+          a: "We are in the historic centre (Gringo Gulch). The streets around us are steep and cobblestoned, so we recommend taking a taxi or Uber directly to the entrance of BellView Boutique Hotel.",
+        },
+        {
+          q: "Do I need a reservation?",
+          a: "Yes, reservations are required and highly recommended for the sunset hour (5–7 PM) and high season. You can book on this page through OpenTable.",
+        },
+      ],
+    },
+    gallery: {
+      eyebrow: "Gallery",
+      title: "From the kitchen, the bar *and the terrace.*",
+    },
+    reviews: {
+      eyebrow: "Guest reviews",
+      title: "What our *guests say.*",
+      headline: "This restaurant was so amazing.",
+      quote:
+        "Great treat for a date night or special occasion. I went on a Saturday night and had a lovely dinner. Super romantic with views of a giant Cathedral and live music at the restaurant. The ceiling of parts of the restaurant even reminded me of the Sistine Chapel.",
+      author: "Sam E.",
+      source: "Guest review",
+    },
+    location: {
+      eyebrow: "Find us",
+      title: "Miramar 363 B, *Gringo Gulch.*",
+      lead: "In the historic centre of Puerto Vallarta, inside BellView Historic Boutique Hotel. The streets are steep and cobblestoned: we recommend arriving by taxi or Uber.",
+      directions: "Get directions",
+      call: "Call",
+      whatsapp: "WhatsApp",
+      email: "Email",
+      mapTitle: "Map: La Cappella at BellView Hotel, Miramar 363 B, Puerto Vallarta",
+    },
+    backHome: "Back to BellView Hotel",
   },
 
   privateDinner: {

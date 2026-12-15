@@ -21,7 +21,19 @@ const minToday = (el: HTMLInputElement | null) => {
   if (el) el.min = todayISO();
 };
 
-export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["booking"] }) {
+/**
+ * Dual reservation widget (dinner via OpenTable / stay via the booking engine).
+ * `dineOnly` renders just the OpenTable form, with its own title, CTA and note (La Cappella page).
+ */
+export function ReservationWidget({
+  lang,
+  t,
+  dineOnly,
+}: {
+  lang: Locale;
+  t: Dictionary["booking"];
+  dineOnly?: { title: string; cta: string; note: string };
+}) {
   const [tab, setTab] = useState<Tab>("dine");
   const [error, setError] = useState<string | null>(null);
   const id = useId();
@@ -72,6 +84,12 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
 
   return (
     <div className="bg-white text-ink shadow-[0_30px_60px_-30px_rgb(0_0_0/0.55)]">
+      {dineOnly ? (
+        <h2 className="flex items-center gap-2.5 border-b border-line px-6 py-4 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-wine sm:px-7 lg:px-9">
+          <UtensilsCrossed aria-hidden className="size-4" />
+          {dineOnly.title}
+        </h2>
+      ) : (
       <div role="tablist" aria-label={t.label} className="grid grid-cols-2 border-b border-line lg:flex lg:px-3">
         {tabs.map(({ key, label, Icon }) => {
           const active = tab === key;
@@ -102,13 +120,14 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
           );
         })}
       </div>
+      )}
 
       <div className="p-6 sm:p-7 lg:px-9 lg:py-7">
         {tab === "dine" ? (
           <form
-            role="tabpanel"
+            role={dineOnly ? undefined : "tabpanel"}
             id={`${id}-panel-dine`}
-            aria-labelledby={`${id}-tab-dine`}
+            aria-labelledby={dineOnly ? undefined : `${id}-tab-dine`}
             onSubmit={submitDine}
             noValidate
             className="lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-x-10"
@@ -158,7 +177,7 @@ export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["bo
                 </select>
               </div>
             </div>
-            <WidgetFooter error={error} note={t.dineNote} cta={t.findTable} />
+            <WidgetFooter error={error} note={dineOnly?.note ?? t.dineNote} cta={dineOnly?.cta ?? t.findTable} />
           </form>
         ) : (
           <form

@@ -1,5 +1,7 @@
+import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
-import { Clock, Music, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Music, Sparkles } from "lucide-react";
+import { cappellaPath } from "@/data/navigation";
 import { MenuLauncher } from "@/components/sections/MenuLauncher";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -25,6 +27,10 @@ export function LaCappella({ lang, t }: { lang: Locale; t: Dictionary["cappella"
           <SectionHeading id="cappella-title" eyebrow={t.eyebrow} title={t.title} className="lg:col-span-7" />
           <Reveal className="lg:col-span-5" delay={100}>
             <p className="lead">{t.lead}</p>
+            <Link href={cappellaPath(lang)} className="btn btn-primary mt-8">
+              {t.explore}
+              <ArrowRight aria-hidden className="size-4" />
+            </Link>
           </Reveal>
         </div>
 

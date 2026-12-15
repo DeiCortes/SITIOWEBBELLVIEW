@@ -1,12 +1,13 @@
 "use client";
 
 import { Fragment, useEffect, useState, useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Clock, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { ConciergeLink } from "@/components/ui/ConciergeLink";
 import { SocialIcons } from "@/components/ui/SocialIcons";
-import { mainNav } from "@/data/navigation";
+import { mainNav, navHref } from "@/data/navigation";
 import { site } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
 import { locales, type Dictionary, type Locale } from "@/lib/i18n";
@@ -26,6 +27,9 @@ const getScrolledServer = () => false;
 export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | "topBar"> }) {
   const scrolled = useSyncExternalStore(subscribeScroll, getScrolled, getScrolledServer);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const onHome = pathname === `/${lang}` || pathname === `/${lang}/`;
+  const isCurrent = (href: string) => href.startsWith("/") && pathname === navHref(href, lang);
 
   useEffect(() => {
     if (!open) return;
@@ -79,21 +83,22 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | 
         )}
       >
         <nav className="container-x flex h-20 items-center justify-between gap-6" aria-label="Main">
-          <a href="#top" aria-label={t.nav.home} onClick={closeMenu} className="shrink-0">
+          <Link href={onHome ? "#top" : `/${lang}`} aria-label={t.nav.home} onClick={closeMenu} className="shrink-0">
             <Logo priority className="h-12 sm:h-14" />
-          </a>
+          </Link>
 
           <ul className="hidden items-center xl:flex">
             {mainNav.map((item, i) => (
               <Fragment key={item.href}>
                 {i > 0 ? <li aria-hidden className="h-4 w-px bg-line" /> : null}
                 <li>
-                  <a
-                    href={item.href}
-                    className="link-line mx-3.5 whitespace-nowrap pb-0.5 font-serif text-[1.15rem] text-wine 2xl:mx-4"
+                  <Link
+                    href={navHref(item.href, lang)}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    className="link-line mx-3.5 whitespace-nowrap pb-0.5 font-serif text-[1.15rem] text-wine aria-[current=page]:italic 2xl:mx-4"
                   >
                     {t.nav.links[item.key]}
-                  </a>
+                  </Link>
                 </li>
               </Fragment>
             ))}
@@ -133,9 +138,14 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | 
             <ul className="flex flex-col">
               {mainNav.map((item) => (
                 <li key={item.href} className="border-b border-line">
-                  <a href={item.href} onClick={closeMenu} className="block py-4 font-serif text-3xl text-wine">
+                  <Link
+                    href={navHref(item.href, lang)}
+                    onClick={closeMenu}
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    className="block py-4 font-serif text-3xl text-wine aria-[current=page]:italic"
+                  >
                     {t.nav.links[item.key]}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -165,6 +175,9 @@ export function Header({ lang, t }: { lang: Locale; t: Pick<Dictionary, "nav" | 
 
 function LanguageSwitch({ lang, label }: { lang: Locale; label: string }) {
   const router = useRouter();
+  const pathname = usePathname();
+  // Same page in the other language: /en/la-cappella <-> /es/la-cappella.
+  const rest = pathname.replace(new RegExp(`^/${lang}(?=/|$)`), "");
   return (
     <div role="group" aria-label={label} className="flex items-center text-[0.72rem] font-semibold tracking-[0.18em] text-wine">
       {locales.map((locale, i) => (
@@ -175,7 +188,7 @@ function LanguageSwitch({ lang, label }: { lang: Locale; label: string }) {
             </span>
           ) : null}
           <a
-            href={`/${locale}`}
+            href={`/${locale}${rest}`}
             lang={locale}
             hrefLang={locale}
             aria-current={locale === lang ? "true" : undefined}
@@ -187,7 +200,7 @@ function LanguageSwitch({ lang, label }: { lang: Locale; label: string }) {
               event.preventDefault();
               if (locale === lang) return;
               // Keep the visitor on the same section when switching language.
-              router.push(`/${locale}${window.location.hash}`);
+              router.push(`/${locale}${rest}${window.location.hash}`);
             }}
           >
             {locale}

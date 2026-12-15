@@ -159,6 +159,31 @@ const g = (item: MediaItem, category: GalleryCategory, shape: GalleryItem["shape
   shape,
 });
 
+/** /la-cappella page: hero image. */
+export const cappellaHero = img(
+  "lacappella/arches-sunset.jpg",
+  "Diners under La Cappella's arches at golden hour, facing the crown of the Guadalupe church",
+  "Comensales bajo los arcos de La Cappella en la hora dorada, frente a la corona de la Parroquia de Guadalupe",
+);
+
+/** /la-cappella page: dishes, cocktails, terrace and live violin. */
+export const cappellaGallery: GalleryItem[] = [
+  g(media.menus.dinner, "cappella", "portrait"),
+  g(img("lacappella/violinists-arches.jpg", "Violin quartet playing at sunset", "Cuarteto de violines tocando al atardecer"), "cappella", "landscape"),
+  g(media.cappella.dish, "cappella", "landscape"),
+  g(media.menus.cocktails, "cappella", "portrait"),
+  g(img("lacappella/terrace-dome.jpg", "Terrace tables beside the Parroquia's dome", "Mesas en la terraza junto a la cúpula de la Parroquia"), "cappella", "landscape"),
+  g(media.menus.desserts, "cappella", "portrait"),
+  g(media.cappella.violin, "cappella", "landscape"),
+  g(img("lacappella/sommelier.jpg", "Wine service at La Cappella", "Servicio de vino en La Cappella"), "cappella", "landscape"),
+  g(media.menus.special, "cappella", "portrait"),
+  g(img("lacappella/sunset-diners.jpg", "Couples dining at sunset over the old town", "Parejas cenando al atardecer sobre el centro histórico"), "cappella", "square"),
+  g(media.cappella.terrace, "cappella", "landscape"),
+  g(media.menus.wine, "cappella", "square"),
+  g(img("lacappella/hostess.jpg", "Welcome at the La Cappella terrace", "Bienvenida en la terraza de La Cappella"), "cappella", "landscape"),
+  g(media.amenities.restaurant, "cappella", "landscape"),
+];
+
 /** Gallery, interleaved by category so the "All" view stays varied. */
 export const gallery: GalleryItem[] = [
   g(media.findUs.sunset, "hotel", "landscape"),

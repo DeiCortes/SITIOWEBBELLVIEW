@@ -7,6 +7,8 @@ import { mailtoUrl, openExternal, whatsappUrl } from "@/lib/booking";
 import {
   CONCIERGE_EVENT,
   conciergeCategories,
+  presetConcierge,
+  takePendingPreset,
   type ConciergeCategory,
   type ConciergePreset,
 } from "@/lib/concierge";
@@ -56,7 +58,16 @@ export function ConciergeForm({ lang, t }: { lang: Locale; t: Dictionary["concie
       if (notes) setFields((f) => ({ ...f, notes }));
     };
     window.addEventListener(CONCIERGE_EVENT, onPreset);
-    return () => window.removeEventListener(CONCIERGE_EVENT, onPreset);
+    // Preset left by a button on another page (see goToConcierge).
+    // Read inside the deferred callback so a cancelled effect run doesn't consume it.
+    const timer = window.setTimeout(() => {
+      const pending = takePendingPreset();
+      if (pending) presetConcierge(pending);
+    }, 0);
+    return () => {
+      window.removeEventListener(CONCIERGE_EVENT, onPreset);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const update = (key: keyof Fields) => (event: { target: { value: string } }) => {

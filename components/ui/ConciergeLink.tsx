@@ -1,11 +1,13 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { presetConcierge, type ConciergeCategory } from "@/lib/concierge";
+import { useRouter } from "next/navigation";
+import { goToConcierge, type ConciergeCategory } from "@/lib/concierge";
 
 /**
  * Anchor to the Concierge form that also preselects a category (and optional note).
- * Without JavaScript it still scrolls to #concierge.
+ * Without JavaScript it still scrolls to #concierge. On pages without the form it takes the
+ * visitor to the home page form, keeping the preselection.
  */
 export function ConciergeLink({
   category,
@@ -20,12 +22,17 @@ export function ConciergeLink({
   children: ReactNode;
   onNavigate?: () => void;
 }) {
+  const router = useRouter();
   return (
     <a
       href="#concierge"
       className={className}
-      onClick={() => {
-        presetConcierge({ category, notes });
+      onClick={(event) => {
+        const target = goToConcierge({ category, notes });
+        if (target) {
+          event.preventDefault();
+          router.push(target);
+        }
         onNavigate?.();
       }}
     >

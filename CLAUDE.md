@@ -3,8 +3,9 @@
 # BellView Historic Boutique Hotel & La Cappella: sitio web
 
 Sitio bilingüe (EN por defecto / ES) del hotel boutique BellView y su restaurante La Cappella
-(Miramar 363 B, Gringo Gulch, Centro, Puerto Vallarta, Jal. 48300). Es una sola página larga
-con anclas por sección, prerenderizada estáticamente para `/en` y `/es`.
+(Miramar 363 B, Gringo Gulch, Centro, Puerto Vallarta, Jal. 48300). Son dos páginas prerenderizadas
+estáticamente por idioma: la home (`/en`, `/es`), larga y con anclas por sección, y la página del
+restaurante (`/en/la-cappella`, `/es/la-cappella`).
 
 ## Stack
 
@@ -34,20 +35,25 @@ Antes de dar un cambio por terminado: `npm run lint && npm run typecheck && npm 
 app/
   [lang]/layout.tsx     Layout raíz por idioma: <html lang>, fuentes, metadata, generateStaticParams
   [lang]/page.tsx       Página principal: compone todas las secciones en orden
+  [lang]/la-cappella/page.tsx  Página del restaurante (hero + OpenTable, experiencia, menús en pestañas,
+                        cenas privadas, políticas + FAQ, galería, reseña, mapa)
+  actions/concierge.ts  Server Action: envía el formulario Concierge por correo (SMTP)
   global-not-found.tsx  404 para URLs fuera de /en y /es (experimental.globalNotFound)
   globals.css           Tokens de diseño (@theme) y clases de componentes (.btn, .eyebrow, ...)
   icon.svg              Favicon
 components/
   layout/               Header (top bar + navbar sticky + menú móvil + selector EN·ES), Footer, Logo
   sections/             Una sección por archivo; las interactivas tienen un "*.tsx" cliente aparte
+  cappella/             Secciones de /la-cappella (CappellaSections) y menús en pestañas (CappellaMenus, cliente)
   ui/                   Primitivas: Emphasis, Reveal, SectionHeading, Modal, ConciergeLink, Testimonial
   StructuredData.tsx    JSON-LD schema.org (Hotel + Restaurant)
 data/
   media.ts              TODAS las fotos (src + alt EN/ES) y la galería con categorías
   site.ts               Datos del negocio e integraciones (teléfono, WhatsApp, OpenTable, motor de reservas)
-  menus.ts              Menús de La Cappella (muestras + pdfUrl/externalUrl)
+  cappella-menus.ts     Menús completos de La Cappella transcritos de los PDFs (platillos, vinos, precios MXN)
+  menus.ts              Vista previa de cada menú para los modales de la home (toma de cappella-menus) + pdfUrl
   suites.ts             Las 7 suites (id, vista, imagen); textos en locales
-  navigation.ts         Enlaces del menú principal
+  navigation.ts         Enlaces del menú principal ("/la-cappella" = página; "#x" = sección de la home)
 lib/
   i18n.ts               locales, getDictionary, isLocale, fmt(), tipo Localized
   booking.ts            URLs de OpenTable, motor del hotel, wa.me y mailto
@@ -73,7 +79,9 @@ locales/
   - `[Texto entre corchetes]` → contenido provisional que debe reemplazarse (nombres reales de
     suites, reseñas reales de huéspedes). **No inventar reseñas ni presentarlas como reales.**
 - Al agregar una clave: añadirla en `en.ts` y TypeScript exigirá la traducción en `es.ts`.
-- El selector EN · ES conserva el `#hash` de la sección actual.
+- El selector EN · ES conserva la página y el `#hash` actuales (`/en/la-cappella` ↔ `/es/la-cappella`).
+- `<ConciergeLink>` en una página sin formulario (p. ej. /la-cappella) guarda la preselección en
+  `sessionStorage` y lleva a `/{lang}#concierge`, donde el formulario la aplica.
 
 ## Sistema de diseño
 
@@ -197,8 +205,11 @@ Para convertir un video nuevo:
 
 1. Nombres y descripciones reales de las 7 suites (`locales/*.ts → suites.items`) y su vista
    (`data/suites.ts`); confirmar qué foto corresponde a cada suite.
-2. Reseñas reales (`cappella.testimonial`, `weddings.testimonial`), entre corchetes hoy.
-3. Platillos de muestra en `data/menus.ts` (`items`): son ilustrativos; los PDFs reales ya están enlazados.
+2. Reseñas reales: `weddings.testimonial` sigue entre corchetes. La Cappella usa la única reseña real
+   del sitio Wix (Sam E.); agregar más reseñas reales cuando existan.
+   Menús: al cambiar un PDF en `public/menus/`, actualizar `data/cappella-menus.ts` (el menú
+   "special" es la cena de Año Nuevo 2026: reemplazarlo después del 31 de diciembre).
+   Portal de vinos: pegar la URL en `site.winePortal.url` (vacío = abre el PDF de vinos).
 4. Fotos en baja resolución (1000 px) que convendría reemplazar: `hotel/concierge.jpg`,
    `suites/suite-extra-2.jpg`, `weddings/tower-embrace|kiss|stairs|bride-bw|bride-tower.jpg`.
 5. Logo en SVG (hoy PNG 522×400).

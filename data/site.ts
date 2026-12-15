@@ -58,9 +58,16 @@ export const site = {
   logo: { src: "/logos/bellview-logo-hd.png", width: 522, height: 400 },
 
   dining: {
-    times: ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],
+    /** OpenTable slots: 5:00 PM – 9:30 PM (the restaurant is open until 11 PM). */
+    times: ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"],
     partySizes: [2, 3, 4, 5, 6],
   },
+
+  /**
+   * Wine portal (online cellar / wine shop). Paste its URL here and the "Explore our wine portal"
+   * button on /la-cappella links to it. While empty, the button opens the wine list PDF.
+   */
+  winePortal: { url: "" },
   stay: { adults: [1, 2, 3, 4] },
 
   giftAmounts: [50, 100, 150, 200, 300, 500, 1000],

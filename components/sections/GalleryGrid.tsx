@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
-import { gallery, type GalleryCategory } from "@/data/media";
+import { gallery, type GalleryCategory, type GalleryItem } from "@/data/media";
 import { fmt, type Dictionary, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -17,13 +17,24 @@ const shapeClass = {
   square: "aspect-square",
 } as const;
 
-export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"] }) {
+/** Masonry gallery with lightbox. `source` defaults to the home gallery; `showFilters` hides the category buttons. */
+export function GalleryGrid({
+  lang,
+  t,
+  source = gallery,
+  showFilters = true,
+}: {
+  lang: Locale;
+  t: Dictionary["gallery"];
+  source?: GalleryItem[];
+  showFilters?: boolean;
+}) {
   const [filter, setFilter] = useState<Filter>("all");
   const [current, setCurrent] = useState<number | null>(null);
 
   const items = useMemo(
-    () => (filter === "all" ? gallery : gallery.filter((item) => item.category === filter)),
-    [filter],
+    () => (filter === "all" ? source : source.filter((item) => item.category === filter)),
+    [filter, source],
   );
 
   const close = useCallback(() => setCurrent(null), []);
@@ -46,7 +57,12 @@ export function GalleryGrid({ lang, t }: { lang: Locale; t: Dictionary["gallery"
 
   return (
     <>
-      <div role="group" aria-label={t.eyebrow} className="scrollbar-none -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0">
+      <div
+        role="group"
+        aria-label={t.eyebrow}
+        hidden={!showFilters}
+        className="scrollbar-none -mx-5 mb-10 flex gap-2 overflow-x-auto px-5 md:mx-0 md:flex-wrap md:justify-center md:px-0"
+      >
         {filters.map((key) => (
           <button
             key={key}
