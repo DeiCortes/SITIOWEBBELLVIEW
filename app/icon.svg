@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1c1917"/>
+  <path d="M32 12c5 7 5 14 0 21-5-7-5-14 0-21z" fill="none" stroke="#b48a5a" stroke-width="2"/>
+  <text x="32" y="52" text-anchor="middle" font-family="Georgia, serif" font-size="20" font-style="italic" fill="#faf7f2">B</text>
+</svg>

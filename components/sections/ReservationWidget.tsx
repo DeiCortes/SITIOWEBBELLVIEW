@@ -1,0 +1,242 @@
+"use client";
+
+import { useId, useState, type FormEvent } from "react";
+import { ArrowRight, BedDouble, UtensilsCrossed } from "lucide-react";
+import { site } from "@/data/site";
+import { openExternal, openTableUrl, stayUrl } from "@/lib/booking";
+import { fmt, type Dictionary, type Locale } from "@/lib/i18n";
+import { addDaysISO, cn, todayISO } from "@/lib/utils";
+
+type Tab = "dine" | "stay";
+
+/** 17:30 → "5:30 PM" (EN) or "17:30" (ES). Deterministic, so SSR and client match. */
+function formatTime(time: string, lang: Locale): string {
+  if (lang === "es") return time;
+  const [h, m] = time.split(":").map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+}
+
+/** Sets `min` to today on mount. Done via ref (not a prop) to avoid server/client date mismatches. */
+const minToday = (el: HTMLInputElement | null) => {
+  if (el) el.min = todayISO();
+};
+
+export function ReservationWidget({ lang, t }: { lang: Locale; t: Dictionary["booking"] }) {
+  const [tab, setTab] = useState<Tab>("dine");
+  const [error, setError] = useState<string | null>(null);
+  const id = useId();
+
+  // Dine
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState<string>("19:00");
+  const [covers, setCovers] = useState(2);
+
+  // Stay
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [adults, setAdults] = useState(2);
+
+  const selectTab = (next: Tab) => {
+    setTab(next);
+    setError(null);
+  };
+
+  const submitDine = (event: FormEvent) => {
+    event.preventDefault();
+    if (!date) return setError(t.errors.date);
+    setError(null);
+    openExternal(openTableUrl({ date, time, covers, lang }));
+  };
+
+  const submitStay = (event: FormEvent) => {
+    event.preventDefault();
+    if (!checkIn || !checkOut) return setError(t.errors.dates);
+    if (checkOut <= checkIn) return setError(t.errors.order);
+    setError(null);
+    const adultsLabel = fmt(adults === 1 ? t.adultOne : t.adultOther, { n: adults });
+    openExternal(
+      stayUrl({
+        checkIn,
+        checkOut,
+        adults,
+        lang,
+        fallbackMessage: fmt(t.stayMessage, { checkIn, checkOut, adults: adultsLabel }),
+      }),
+    );
+  };
+
+  const tabs: Array<{ key: Tab; label: string; Icon: typeof BedDouble }> = [
+    { key: "dine", label: t.tabs.dine, Icon: UtensilsCrossed },
+    { key: "stay", label: t.tabs.stay, Icon: BedDouble },
+  ];
+
+  return (
+    <div className="bg-ivory/97 text-charcoal shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)] backdrop-blur">
+      <div role="tablist" aria-label={t.label} className="grid grid-cols-2 border-b border-sand">
+        {tabs.map(({ key, label, Icon }) => {
+          const active = tab === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              role="tab"
+              id={`${id}-tab-${key}`}
+              aria-selected={active}
+              aria-controls={`${id}-panel-${key}`}
+              onClick={() => selectTab(key)}
+              className={cn(
+                "relative flex items-center justify-center gap-2 px-3 py-4 text-[0.64rem] font-semibold uppercase tracking-[0.16em] transition-colors sm:text-[0.68rem]",
+                active ? "text-charcoal" : "text-muted hover:text-charcoal",
+              )}
+            >
+              <Icon aria-hidden className={cn("size-4", active ? "text-gold" : "opacity-60")} />
+              {label}
+              <span
+                aria-hidden
+                className={cn(
+                  "absolute inset-x-6 -bottom-px h-0.5 bg-gold transition-transform duration-500 ease-(--ease-luxe)",
+                  active ? "scale-x-100" : "scale-x-0",
+                )}
+              />
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="p-6 sm:p-7">
+        {tab === "dine" ? (
+          <form
+            role="tabpanel"
+            id={`${id}-panel-dine`}
+            aria-labelledby={`${id}-tab-dine`}
+            onSubmit={submitDine}
+            noValidate
+          >
+            <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3">
+              <div className="col-span-2 sm:col-span-1">
+                <label htmlFor={`${id}-date`} className="field-label">
+                  {t.date}
+                </label>
+                <input
+                  ref={minToday}
+                  id={`${id}-date`}
+                  type="date"
+                  className="field-input"
+                  value={date}
+                  onChange={(e) => setDate(e.target.value)}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor={`${id}-time`} className="field-label">
+                  {t.time}
+                </label>
+                <select id={`${id}-time`} className="field-input" value={time} onChange={(e) => setTime(e.target.value)}>
+                  {site.dining.times.map((slot) => (
+                    <option key={slot} value={slot}>
+                      {formatTime(slot, lang)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor={`${id}-party`} className="field-label">
+                  {t.party}
+                </label>
+                <select
+                  id={`${id}-party`}
+                  className="field-input"
+                  value={covers}
+                  onChange={(e) => setCovers(Number(e.target.value))}
+                >
+                  {site.dining.partySizes.map((n) => (
+                    <option key={n} value={n}>
+                      {fmt(t.partyOption, { n })}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <WidgetFooter error={error} note={t.dineNote} cta={t.findTable} />
+          </form>
+        ) : (
+          <form
+            role="tabpanel"
+            id={`${id}-panel-stay`}
+            aria-labelledby={`${id}-tab-stay`}
+            onSubmit={submitStay}
+            noValidate
+          >
+            <div className="grid grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3">
+              <div>
+                <label htmlFor={`${id}-in`} className="field-label">
+                  {t.checkIn}
+                </label>
+                <input
+                  ref={minToday}
+                  id={`${id}-in`}
+                  type="date"
+                  className="field-input"
+                  value={checkIn}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setCheckIn(value);
+                    if (value && (!checkOut || checkOut <= value)) setCheckOut(addDaysISO(value, 1));
+                  }}
+                  required
+                />
+              </div>
+              <div>
+                <label htmlFor={`${id}-out`} className="field-label">
+                  {t.checkOut}
+                </label>
+                <input
+                  ref={minToday}
+                  id={`${id}-out`}
+                  type="date"
+                  className="field-input"
+                  min={checkIn ? addDaysISO(checkIn, 1) : undefined}
+                  value={checkOut}
+                  onChange={(e) => setCheckOut(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="col-span-2 sm:col-span-1">
+                <label htmlFor={`${id}-adults`} className="field-label">
+                  {t.adults}
+                </label>
+                <select
+                  id={`${id}-adults`}
+                  className="field-input"
+                  value={adults}
+                  onChange={(e) => setAdults(Number(e.target.value))}
+                >
+                  {site.stay.adults.map((n) => (
+                    <option key={n} value={n}>
+                      {fmt(n === 1 ? t.adultOne : t.adultOther, { n })}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <WidgetFooter error={error} note={t.stayNote} cta={t.checkAvailability} />
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function WidgetFooter({ error, note, cta }: { error: string | null; note: string; cta: string }) {
+  return (
+    <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p className={cn("text-xs leading-relaxed", error ? "text-terracotta" : "text-muted")} role={error ? "alert" : undefined}>
+        {error ?? note}
+      </p>
+      <button type="submit" className="btn btn-dark shrink-0">
+        {cta}
+        <ArrowRight aria-hidden className="size-4" />
+      </button>
+    </div>
+  );
+}
