@@ -39,7 +39,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Amenities lang={lang} t={t.amenities} />
         <LaCappella lang={lang} t={t.cappella} />
         <PrivateDinners lang={lang} t={t.privateDinner} />
-        <Weddings lang={lang} t={t.weddings} />
+        <Weddings lang={lang} t={t.weddings} gallery={t.gallery} />
         <Gallery lang={lang} t={t.gallery} />
         <GiftCertificates t={t.gifts} />
         <GoodToKnow t={t.goodToKnow} />

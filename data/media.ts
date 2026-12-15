@@ -130,11 +130,15 @@ export const media = {
     ),
   },
 
+  /** Weddings section mosaic: real weddings at BellView (boda-NN.jpg, see weddingPhotos below). */
   weddings: {
-    main: img("weddings/ceremony.jpg", "Bride walking down the aisle beneath the arches", "Novia caminando hacia el altar bajo los arcos"),
-    reception: img("weddings/reception.jpg", "Wedding reception under the arches at night", "Recepción de boda bajo los arcos por la noche"),
-    couple: img("weddings/couple.jpg", "Newlyweds on the terrace with the Parroquia behind", "Recién casados en la terraza con la Parroquia al fondo"),
-    details: img("weddings/details.jpg", "Wedding table setting with crystal and candles", "Montaje de mesa de boda con cristalería y velas"),
+    balcony: img("weddings/boda-21.jpg", "Bride and groom on the balcony above the old town, with the Parroquia's crown behind", "Novios en el balcón sobre el centro histórico, con la corona de la Parroquia al fondo"),
+    couple: img("weddings/boda-09.jpg", "Newlyweds on the terrace beside the Parroquia's tower", "Recién casados en la terraza junto a la torre de la Parroquia"),
+    table: img("weddings/boda-04.jpg", "Reception table with white flowers, candles and gold cutlery", "Mesa de recepción con flores blancas, velas y cubiertos dorados"),
+    ceremony: img("weddings/boda-07.jpg", "Ceremony under the terrace arch, seen past a stone fountain, in black and white", "Ceremonia bajo el arco de la terraza, vista tras una fuente de cantera, en blanco y negro"),
+    banquet: img("weddings/boda-34.jpg", "Long banquet table with white flowers on the terrace at sunset", "Mesa imperial con flores blancas en la terraza al atardecer"),
+    dance: img("weddings/boda-12.jpg", "First dance under the arches at night, in black and white", "Primer baile bajo los arcos por la noche, en blanco y negro"),
+    kiss: img("weddings/boda-18.jpg", "Newlyweds kissing under golden lights", "Recién casados besándose bajo luces doradas"),
   },
 
   findUs: {
@@ -158,6 +162,43 @@ const g = (item: MediaItem, category: GalleryCategory, shape: GalleryItem["shape
   category,
   shape,
 });
+
+/**
+ * Real weddings at BellView: public/images/weddings/boda-NN.jpg (web-sized, no EXIF, no client
+ * names; originals in media-originals/, not in git). boda-24…27 are social-media graphics with text
+ * over the photo and are not used. boda-33 is only 1200×1600.
+ * Shown in the Weddings section below its mosaic (media.weddings), so the mosaic photos are not repeated.
+ */
+export const weddingPhotos: GalleryItem[] = [
+  g(img("weddings/boda-01.jpg", "Bride in a lace gown beside a wrought-iron bench, in black and white", "Novia con vestido de encaje junto a una banca de hierro forjado, en blanco y negro"), "weddings", "portrait"),
+  g(img("weddings/boda-02.jpg", "Bride embracing a guest in an arched corridor, holding white roses", "Novia abrazando a una invitada en un pasillo de arcos, con un ramo de rosas blancas"), "weddings", "landscape"),
+  g(img("weddings/boda-03.jpg", "The bride's reflection in a carved wooden mirror", "Reflejo de la novia en un espejo de madera tallada"), "weddings", "portrait"),
+  g(img("weddings/boda-13.jpg", "Couple face to face before a blue-tiled niche with the Virgin", "Pareja frente a frente ante un nicho de azulejo azul con la Virgen"), "weddings", "portrait"),
+  g(img("weddings/boda-15.jpg", "Cocktails served to wedding guests on the terrace", "Cócteles servidos a los invitados en la terraza"), "weddings", "landscape"),
+  g(img("weddings/boda-20.jpg", "Bridal shoes and calla lilies, in black and white", "Zapatos de novia y alcatraces, en blanco y negro"), "weddings", "portrait"),
+  g(img("weddings/boda-06.jpg", "Ceremony chairs decorated with white flowers", "Sillas de ceremonia decoradas con flores blancas"), "weddings", "landscape"),
+  g(img("weddings/boda-23.jpg", "Wedding dress hanging from an antique armoire", "Vestido de novia colgado de un ropero antiguo"), "weddings", "portrait"),
+  g(img("weddings/boda-16.jpg", "Guests toasting with the Parroquia behind them", "Invitados brindando con la Parroquia al fondo"), "weddings", "landscape"),
+  g(img("weddings/boda-22.jpg", "The buttoned back of an off-the-shoulder wedding gown", "Espalda abotonada de un vestido de novia con hombros descubiertos"), "weddings", "portrait"),
+  g(img("weddings/boda-29.jpg", "Guests at a ceremony facing the Parroquia's crown", "Invitados en una ceremonia frente a la corona de la Parroquia"), "weddings", "portrait"),
+  g(img("weddings/boda-11.jpg", "Bride and groom on the tiled staircase, in black and white", "Novios en la escalera de azulejos, en blanco y negro"), "weddings", "portrait"),
+  g(img("weddings/boda-19.jpg", "Champagne poured while the bride gets ready", "Champaña servida mientras la novia se arregla"), "weddings", "landscape"),
+  g(img("weddings/boda-10.jpg", "Reception tables with calla lilies and tall candles", "Mesas de recepción con alcatraces y velas altas"), "weddings", "portrait"),
+  g(img("weddings/boda-08.jpg", "The colonial salon set for a wedding banquet", "El salón colonial montado para un banquete de boda"), "weddings", "landscape"),
+  g(img("weddings/boda-28.jpg", "Couple beneath the veil, in black and white", "Pareja bajo el velo, en blanco y negro"), "weddings", "portrait"),
+  g(img("weddings/boda-14.jpg", "The Parroquia's crown above tables with red flowers", "La corona de la Parroquia sobre mesas con flores rojas"), "weddings", "portrait"),
+  g(img("weddings/boda-32.jpg", "Silhouette of the bride's veil being set by the window", "Silueta de la novia mientras le colocan el velo junto a la ventana"), "weddings", "landscape"),
+  g(img("weddings/boda-30.jpg", "Wedding party in the salon beneath the chandelier", "Cortejo nupcial en el salón bajo el candil"), "weddings", "portrait"),
+  g(img("weddings/boda-05.jpg", "Chef finishing canapés for a wedding", "Chef terminando canapés para una boda"), "weddings", "portrait"),
+  g(img("weddings/boda-31.jpg", "Wedding menu card on the table", "Menú de boda sobre la mesa"), "weddings", "landscape"),
+  g(img("weddings/boda-17.jpg", "Dessert tartlets on a blue platter", "Tartaletas de postre en un platón azul"), "weddings", "portrait"),
+  g(img("weddings/boda-33.jpg", "Newlyweds and a guest smiling at their table, the Parroquia behind", "Recién casados y una invitada sonriendo en su mesa, con la Parroquia al fondo"), "weddings", "portrait"),
+  // Earlier photos from the Wix site
+  g(img("weddings/ceremony.jpg", "Bride walking down the aisle beneath the arches", "Novia caminando hacia el altar bajo los arcos"), "weddings", "landscape"),
+  g(img("weddings/reception.jpg", "Wedding reception under the arches at night", "Recepción de boda bajo los arcos por la noche"), "weddings", "landscape"),
+  g(img("weddings/couple.jpg", "Newlyweds on the terrace with the Parroquia behind", "Recién casados en la terraza con la Parroquia al fondo"), "weddings", "portrait"),
+  g(img("weddings/details.jpg", "Wedding table setting with crystal and candles", "Montaje de mesa de boda con cristalería y velas"), "weddings", "square"),
+];
 
 /** /la-cappella page: hero image. */
 export const cappellaHero = img(

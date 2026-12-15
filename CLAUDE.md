@@ -180,7 +180,8 @@ public/images/hotel/                vistas, alberca, room service, concierge, ar
 public/images/lacappella/           restaurante, menu-*.jpg (fotos de cada menú), pd-* (cenas privadas)
 public/images/suites/               suite-1.jpg … suite-7.jpg (+ suite-extra-*)
 public/images/weddings/             ceremony, reception, couple, details + extras de galería
-public/images/weddings/boda-NN.jpg  34 fotos de bodas reales (aún sin usar), sin datos ni EXIF; los originales
+public/images/weddings/boda-NN.jpg  Bodas reales, sin datos ni EXIF: mosaico de la sección Weddings (media.weddings) +
+                                    cuadrícula weddingPhotos (8 visibles + "ver todas"); boda-24…27 son posts con texto, sin usar; los originales
                                     con nombre quedan solo en local, en media-originals/ (ignorada por git)
 public/images/gallery/              libre para fotos solo de galería
 ```

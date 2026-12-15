@@ -399,6 +399,7 @@ export const en = {
       privateDinners: "Private dinners",
     },
     open: "Open image: {alt}",
+    showAll: "See all {n} photos",
     close: "Close",
     prev: "Previous image",
     next: "Next image",

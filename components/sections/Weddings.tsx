@@ -4,11 +4,30 @@ import { ConciergeLink } from "@/components/ui/ConciergeLink";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Testimonial } from "@/components/ui/Testimonial";
-import { media } from "@/data/media";
+import { GalleryGrid } from "@/components/sections/GalleryGrid";
+import { media, weddingPhotos } from "@/data/media";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
-export function Weddings({ lang, t }: { lang: Locale; t: Dictionary["weddings"] }) {
-  const w = media.weddings;
+/** Mosaic of real BellView weddings: 4 columns × 3 rows on desktop, 2 columns on mobile. */
+const mosaic = [
+  { item: media.weddings.balcony, className: "col-span-2 row-span-2", sizes: "(min-width: 1024px) 50vw, 100vw" },
+  { item: media.weddings.couple, className: "row-span-2", sizes: "(min-width: 1024px) 25vw, 50vw" },
+  { item: media.weddings.table, className: "", sizes: "(min-width: 1024px) 25vw, 50vw" },
+  { item: media.weddings.ceremony, className: "", sizes: "(min-width: 1024px) 25vw, 50vw" },
+  { item: media.weddings.banquet, className: "col-span-2", sizes: "(min-width: 1024px) 50vw, 100vw" },
+  { item: media.weddings.dance, className: "", sizes: "(min-width: 1024px) 25vw, 50vw" },
+  { item: media.weddings.kiss, className: "", sizes: "(min-width: 1024px) 25vw, 50vw" },
+];
+
+export function Weddings({
+  lang,
+  t,
+  gallery,
+}: {
+  lang: Locale;
+  t: Dictionary["weddings"];
+  gallery: Dictionary["gallery"];
+}) {
   return (
     <section id="weddings" aria-labelledby="weddings-title" className="section bg-pearl">
       <div className="container-x">
@@ -31,24 +50,24 @@ export function Weddings({ lang, t }: { lang: Locale; t: Dictionary["weddings"] 
           </Reveal>
         </div>
 
-        {/* Gallery */}
-        <div className="mt-14 grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[16rem]">
-          {[
-            { item: w.main, className: "col-span-2 row-span-2" },
-            { item: w.couple, className: "row-span-2" },
-            { item: w.details, className: "" },
-            { item: w.reception, className: "" },
-          ].map(({ item, className }, i) => (
-            <Reveal key={item.src} delay={i * 80} className={`relative overflow-hidden ${className}`}>
+        {/* Mosaic */}
+        <div className="mt-14 grid grid-flow-dense auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[14rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[16rem]">
+          {mosaic.map(({ item, className, sizes }, i) => (
+            <Reveal key={item.src} delay={Math.min(i, 4) * 80} className={`relative overflow-hidden ${className}`}>
               <Photo
                 src={item.src}
                 alt={item.alt[lang]}
                 fill
-                sizes={i === 0 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 25vw, 50vw"}
-                className="object-cover"
+                sizes={sizes}
+                className="object-cover transition-transform duration-[1.2s] ease-(--ease-luxe) hover:scale-105"
               />
             </Reveal>
           ))}
+        </div>
+
+        {/* More real weddings: first 8, then "see all"; each opens in the lightbox */}
+        <div className="mt-3 sm:mt-4">
+          <GalleryGrid lang={lang} t={gallery} source={weddingPhotos} showFilters={false} initialCount={8} />
         </div>
 
         {/* Numbered features + testimonial */}

@@ -17,19 +17,25 @@ const shapeClass = {
   square: "aspect-square",
 } as const;
 
-/** Masonry gallery with lightbox. `source` defaults to the home gallery; `showFilters` hides the category buttons. */
+/**
+ * Masonry gallery with lightbox. `source` defaults to the home gallery; `showFilters` hides the category
+ * buttons; `initialCount` shows only the first photos until "show all" (the lightbox still browses all).
+ */
 export function GalleryGrid({
   lang,
   t,
   source = gallery,
   showFilters = true,
+  initialCount,
 }: {
   lang: Locale;
   t: Dictionary["gallery"];
   source?: GalleryItem[];
   showFilters?: boolean;
+  initialCount?: number;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
+  const [expanded, setExpanded] = useState(false);
   const [current, setCurrent] = useState<number | null>(null);
 
   const items = useMemo(
@@ -54,6 +60,8 @@ export function GalleryGrid({
   }, [current, go]);
 
   const active = current === null ? null : items[current];
+  const collapsed = initialCount !== undefined && !expanded && items.length > initialCount;
+  const visible = collapsed ? items.slice(0, initialCount) : items;
 
   return (
     <>
@@ -80,7 +88,7 @@ export function GalleryGrid({
       </div>
 
       <ul key={filter} className="columns-2 gap-3 sm:gap-4 md:columns-3 lg:columns-4">
-        {items.map((item, i) => (
+        {visible.map((item, i) => (
           <li
             key={item.src}
             className="mb-3 break-inside-avoid animate-fade-up sm:mb-4"
@@ -107,6 +115,14 @@ export function GalleryGrid({
           </li>
         ))}
       </ul>
+
+      {collapsed ? (
+        <div className="mt-8 flex justify-center">
+          <button type="button" onClick={() => setExpanded(true)} className="btn btn-outline">
+            {fmt(t.showAll, { n: items.length })}
+          </button>
+        </div>
+      ) : null}
 
       <Modal open={active !== null} onClose={close} labelledBy="lightbox-caption" className="h-svh w-screen">
         {active && current !== null ? (

@@ -396,6 +396,7 @@ export const es: Dictionary = {
       privateDinners: "Cenas privadas",
     },
     open: "Abrir imagen: {alt}",
+    showAll: "Ver las {n} fotos",
     close: "Cerrar",
     prev: "Imagen anterior",
     next: "Imagen siguiente",
