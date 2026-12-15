@@ -41,7 +41,7 @@ export const es: Dictionary = {
   },
 
   hero: {
-    badge: "Llave de la Guía MICHELIN · 2024 y 2025",
+    badge: "Llave de la Guía MICHELIN · 2024 · 2025 · 2026",
     eyebrow: "Hotel boutique histórico · Gringo Gulch, Puerto Vallarta",
     title: "La serenidad y la *belleza* se encuentran.",
     subtitle:
@@ -332,9 +332,16 @@ export const es: Dictionary = {
     notes: "Notas",
     notesPlaceholder: "Celebraciones, necesidades alimentarias, la vista que sueña...",
     submit: "Enviar por WhatsApp",
+    submitEmail: "Enviar por correo",
     emailFallback: "¿Prefiere correo?",
-    emailLink: "Escríbanos",
+    emailLink: "Enviar por correo",
+    weddingHint: "Para bodas recomendamos el correo: nuestro equipo de eventos le responderá con una propuesta detallada.",
+    sending: "Enviando...",
+    sent: "Gracias, {name}. Su solicitud ya está con nuestro concierge y le responderemos a {email} muy pronto.",
+    sendFailed: "No pudimos enviar su mensaje en este momento. Intente de nuevo, use WhatsApp o",
+    openMailApp: "abra su aplicación de correo",
     error: "Por favor agregue su nombre y un teléfono o correo.",
+    emailError: "Por favor agregue su nombre y un correo válido para poder responderle.",
     privacy: "Solo usamos sus datos para responder a su solicitud.",
     direct: "O contáctenos directamente",
     message: {

@@ -177,7 +177,15 @@ Para convertir un video nuevo:
 - **Motor de reservas**: Direct-Book (`site.bookingEngine.urlTemplate`, placeholders `{checkIn}`,
   `{checkOut}`, `{adults}`, `{lang}`). Con plantilla vacía, "Check availability" abre WhatsApp.
 - **Redes**: `site.social` (Instagram, Facebook, TikTok) → `components/ui/SocialIcons.tsx`.- **Concierge → WhatsApp**: el formulario arma el mensaje y abre
-  `https://wa.me/523223043311?text=...`; alternativa por `mailto:vipservice@bellviewhotelboutique.com`.
+  `https://wa.me/523223043311?text=...`.
+- **Concierge → correo**: "Enviar por correo" (botón principal cuando se elige *Boda*; enlace en las
+  demás categorías) llama a la Server Action `app/actions/concierge.ts`, que envía el correo por SMTP
+  (nodemailer) a `vipservice@bellviewhotelboutique.com` con Reply-To del cliente. Variables en
+  `.env.local` (ver `.env.example`): `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, opcionales
+  `SMTP_FROM`, `CONCIERGE_EMAIL_TO`. Sin SMTP configurado cae a `mailto:`. Incluye honeypot y límite de
+  5 envíos / 10 min por IP. Requiere desplegar con servidor Node (no `output: "export"`).
+- **Llave MICHELIN**: emblema oficial en `/public/logos/michelin-key.png` (extraído del distintivo
+  MICHELIN 2025 del hotel), usado en el badge del hero (`hero.badge`: 2024 · 2025 · 2026).
 - **Preselección del Concierge**: cualquier botón puede usar `<ConciergeLink category="..." notes="...">`
   (o `presetConcierge()` de `lib/concierge.ts`). Categorías: `dinner`, `privateDinner`, `stay`,
   `wedding`, `gift`.

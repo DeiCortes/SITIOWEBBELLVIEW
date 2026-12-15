@@ -42,7 +42,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Gallery lang={lang} t={t.gallery} />
         <GiftCertificates t={t.gifts} />
         <GoodToKnow t={t.goodToKnow} />
-        <Concierge t={t.concierge} />
+        <Concierge lang={lang} t={t.concierge} />
         <FindUs lang={lang} t={t.findUs} />
       </main>
       <Footer t={t.footer} recognition={t.authority.items} />

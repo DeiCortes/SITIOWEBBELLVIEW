@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useId, useState, type FormEvent, type ReactNode } from "react";
-import { Send } from "lucide-react";
+import { useEffect, useId, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { CheckCircle2, Mail, Send } from "lucide-react";
+import { sendConciergeEmail } from "@/app/actions/concierge";
 import { mailtoUrl, openExternal, whatsappUrl } from "@/lib/booking";
 import {
   CONCIERGE_EVENT,
@@ -9,11 +10,15 @@ import {
   type ConciergeCategory,
   type ConciergePreset,
 } from "@/lib/concierge";
-import { fmt, type Dictionary } from "@/lib/i18n";
+import { fmt, type Dictionary, type Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Fields = { name: string; phone: string; email: string; date: string; guests: string; notes: string };
 const empty: Fields = { name: "", phone: "", email: "", date: "", guests: "", notes: "" };
+const EMAIL_RE = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/;
+
+type Status = "idle" | "sent" | "failed";
+type FormError = null | "general" | "email";
 
 /** Builds the WhatsApp / email message body from the form fields. */
 function buildMessage(t: Dictionary["concierge"], category: ConciergeCategory, f: Fields): string {
@@ -33,11 +38,15 @@ function buildMessage(t: Dictionary["concierge"], category: ConciergeCategory, f
   return [m.greeting, "", ...body].join("\n");
 }
 
-export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
+export function ConciergeForm({ lang, t }: { lang: Locale; t: Dictionary["concierge"] }) {
   const id = useId();
   const [category, setCategory] = useState<ConciergeCategory>("dinner");
   const [fields, setFields] = useState<Fields>(empty);
-  const [error, setError] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
+  const [error, setError] = useState<FormError>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [sentTo, setSentTo] = useState({ name: "", email: "" });
+  const [pending, startTransition] = useTransition();
 
   // Other sections can preselect a category ("Plan a private dinner", gift amounts, suites...).
   useEffect(() => {
@@ -52,21 +61,65 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
 
   const update = (key: keyof Fields) => (event: { target: { value: string } }) => {
     setFields((f) => ({ ...f, [key]: event.target.value }));
-    if (error) setError(false);
+    if (error) setError(null);
+    if (status !== "idle") setStatus("idle");
   };
 
-  const valid = fields.name.trim() !== "" && (fields.phone.trim() !== "" || fields.email.trim() !== "");
   const message = buildMessage(t, category, fields);
   const subject = fmt(t.message.subject, { category: t.categories[category] });
+  const isWedding = category === "wedding";
 
-  const onSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    if (!valid) {
-      setError(true);
-      return;
-    }
+  const sendWhatsApp = () => {
+    const valid = fields.name.trim() !== "" && (fields.phone.trim() !== "" || fields.email.trim() !== "");
+    if (!valid) return setError("general");
     openExternal(whatsappUrl(message));
   };
+
+  const sendEmail = () => {
+    if (fields.name.trim() === "" || !EMAIL_RE.test(fields.email.trim())) return setError("email");
+    startTransition(async () => {
+      const result = await sendConciergeEmail({ lang, category, website, ...fields }).catch(
+        () => ({ ok: false, reason: "failed" }) as const,
+      );
+      if (result.ok) {
+        setSentTo({ name: fields.name.trim(), email: fields.email.trim() });
+        setStatus("sent");
+        setFields(empty);
+      } else if (result.reason === "not-configured") {
+        // Email sending is not set up on this server yet: hand over to the guest's mail app.
+        window.location.href = mailtoUrl(subject, message);
+      } else if (result.reason === "invalid") {
+        setError("email");
+      } else {
+        setStatus("failed");
+      }
+    });
+  };
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const via = (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value");
+    if (via === "email") sendEmail();
+    else sendWhatsApp();
+  };
+
+  const emailButton = (primary: boolean) => (
+    <button
+      type="submit"
+      value="email"
+      disabled={pending}
+      className={cn("btn", primary ? "btn-primary" : "btn-outline", pending && "cursor-wait opacity-70")}
+    >
+      <Mail aria-hidden className="size-4" />
+      {pending ? t.sending : t.submitEmail}
+    </button>
+  );
+  const whatsappButton = (primary: boolean) => (
+    <button type="submit" value="whatsapp" className={cn("btn", primary ? "btn-primary" : "btn-outline")}>
+      <Send aria-hidden className="size-4" />
+      {t.submit}
+    </button>
+  );
 
   return (
     <form onSubmit={onSubmit} noValidate className="bg-white p-6 shadow-[0_30px_70px_-40px_rgb(31_31_31/0.45)] sm:p-10">
@@ -103,7 +156,16 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
           <input id={`${id}-phone`} type="tel" className="field-input" autoComplete="tel" value={fields.phone} onChange={update("phone")} />
         </Field>
         <Field id={`${id}-email`} label={t.email}>
-          <input id={`${id}-email`} type="email" className="field-input" autoComplete="email" value={fields.email} onChange={update("email")} />
+          <input
+            id={`${id}-email`}
+            type="email"
+            className="field-input"
+            autoComplete="email"
+            value={fields.email}
+            onChange={update("email")}
+            required={isWedding}
+            aria-invalid={error === "email" || undefined}
+          />
         </Field>
         <Field id={`${id}-date`} label={t.date}>
           <input id={`${id}-date`} type="date" className="field-input" value={fields.date} onChange={update("date")} />
@@ -130,26 +192,64 @@ export function ConciergeForm({ t }: { t: Dictionary["concierge"] }) {
             onChange={update("notes")}
           />
         </Field>
+        {/* Honeypot for bots: hidden from people and assistive technology. */}
+        <div aria-hidden className="absolute -left-[9999px] size-px overflow-hidden">
+          <label>
+            Website
+            <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+          </label>
+        </div>
       </div>
 
       {error ? (
         <p role="alert" className="mt-6 text-sm text-wine">
-          {t.error}
+          {error === "email" ? t.emailError : t.error}
         </p>
       ) : null}
 
-      <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <button type="submit" className="btn btn-primary">
-          <Send aria-hidden className="size-4" />
-          {t.submit}
-        </button>
-        <p className="text-sm text-muted">
-          {t.emailFallback}{" "}
-          <a href={mailtoUrl(subject, message)} className="link-line pb-0.5 font-semibold text-ink">
-            {t.emailLink}
-          </a>
+      {status === "sent" ? (
+        <p role="status" className="mt-6 flex items-start gap-3 bg-blush p-4 text-sm text-ink">
+          <CheckCircle2 aria-hidden className="mt-0.5 size-5 shrink-0 text-wine" />
+          {fmt(t.sent, sentTo)}
         </p>
-      </div>
+      ) : null}
+      {status === "failed" ? (
+        <p role="alert" className="mt-6 text-sm text-wine">
+          {t.sendFailed}{" "}
+          <a href={mailtoUrl(subject, message)} className="link-line pb-0.5 font-semibold">
+            {t.openMailApp}
+          </a>
+          .
+        </p>
+      ) : null}
+
+      {isWedding ? (
+        <div className="mt-8 border-l-2 border-wine bg-blush/70 p-5">
+          <p className="flex items-start gap-3 text-sm leading-relaxed text-ink">
+            <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-wine" />
+            {t.weddingHint}
+          </p>
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+            {emailButton(true)}
+            {whatsappButton(false)}
+          </div>
+        </div>
+      ) : (
+        <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          {whatsappButton(true)}
+          <p className="text-sm text-muted">
+            {t.emailFallback}{" "}
+            <button
+              type="submit"
+              value="email"
+              disabled={pending}
+              className="link-line cursor-pointer pb-0.5 font-semibold text-ink disabled:cursor-wait"
+            >
+              {pending ? t.sending : t.emailLink}
+            </button>
+          </p>
+        </div>
+      )}
       <p className="mt-6 text-xs text-muted">{t.privacy}</p>
     </form>
   );

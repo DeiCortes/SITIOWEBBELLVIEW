@@ -43,7 +43,7 @@ export const en = {
   },
 
   hero: {
-    badge: "MICHELIN Guide Key · 2024 & 2025",
+    badge: "MICHELIN Guide Key · 2024 · 2025 · 2026",
     eyebrow: "Historic boutique hotel · Gringo Gulch, Puerto Vallarta",
     title: "Serenity and *beauty* come together.",
     subtitle:
@@ -334,9 +334,16 @@ export const en = {
     notes: "Notes",
     notesPlaceholder: "Celebrations, dietary needs, the view you dream of...",
     submit: "Send via WhatsApp",
+    submitEmail: "Send by email",
     emailFallback: "Prefer email?",
-    emailLink: "Write to us",
+    emailLink: "Send by email",
+    weddingHint: "For weddings we recommend email: our events team will reply with a detailed proposal.",
+    sending: "Sending...",
+    sent: "Thank you, {name}. Your request is with our concierge and we will reply to {email} shortly.",
+    sendFailed: "We could not send your message right now. Please try again, use WhatsApp, or",
+    openMailApp: "open your email app",
     error: "Please add your name and a phone number or email.",
+    emailError: "Please add your name and a valid email so we can reply.",
     privacy: "We only use your details to reply to your request.",
     direct: "Or reach us directly",
     message: {

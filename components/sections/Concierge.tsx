@@ -4,9 +4,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { site } from "@/data/site";
 import { whatsappUrl } from "@/lib/booking";
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
-export function Concierge({ t }: { t: Dictionary["concierge"] }) {
+export function Concierge({ lang, t }: { lang: Locale; t: Dictionary["concierge"] }) {
   const direct = [
     { Icon: MessageCircle, label: "WhatsApp", value: site.whatsapp.display, href: whatsappUrl(), external: true },
     { Icon: Phone, label: t.message.phone, value: site.phone.display, href: site.phone.href, external: false },
@@ -42,7 +42,7 @@ export function Concierge({ t }: { t: Dictionary["concierge"] }) {
           </Reveal>
         </div>
         <Reveal delay={150} className="lg:col-span-7">
-          <ConciergeForm t={t} />
+          <ConciergeForm lang={lang} t={t} />
         </Reveal>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { KeyRound } from "lucide-react";
+import Image from "next/image";
 import { Emphasis } from "@/components/ui/Emphasis";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { ReservationWidget } from "@/components/sections/ReservationWidget";
@@ -19,8 +19,9 @@ export function Hero({ t }: { t: Dictionary }) {
 
       <div className="container-x flex min-h-[calc(100svh-7.5rem)] flex-col justify-end pb-12 pt-24 lg:pb-16">
         <div className="max-w-3xl animate-fade-up">
-          <p className="inline-flex items-center gap-2.5 bg-wine px-4 py-2 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-white shadow-lg">
-            <KeyRound aria-hidden className="size-3.5" />
+          <p className="inline-flex items-center gap-3 bg-wine py-2 pl-3 pr-4 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-white shadow-lg">
+            {/* Official MICHELIN Guide Key emblem (from the hotel's MICHELIN 2025 badge). */}
+            <Image src="/logos/michelin-key.png" alt="" width={75} height={83} unoptimized className="h-5 w-auto" />
             {t.hero.badge}
           </p>
           <p className="mt-7 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-white/90 [text-shadow:0_1px_12px_rgb(0_0_0/0.5)]">
