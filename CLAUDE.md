@@ -55,7 +55,7 @@ data/
   site.ts               Datos del negocio e integraciones (teléfono, WhatsApp, OpenTable, motor de reservas)
   cappella-menus.ts     Menús completos de La Cappella transcritos de los PDFs (platillos, vinos, precios MXN)
   menus.ts              Vista previa de cada menú para los modales de la home (toma de cappella-menus) + pdfUrl
-  suites.ts             Las 7 suites (id, vista, imagen); textos en locales
+  suites.ts             4 categorías de habitación (unidades + imagen; suman 7); textos en locales
   navigation.ts         Enlaces del menú principal ("/la-cappella" = página; "#x" = sección de la home)
 lib/
   i18n.ts               locales, getDictionary, isLocale, fmt(), tipo Localized
@@ -218,8 +218,10 @@ Para convertir un video nuevo:
 
 ## Contenido pendiente de reemplazar
 
-1. Nombres y descripciones reales de las 7 suites (`locales/*.ts → suites.items`) y su vista
-   (`data/suites.ts`); confirmar qué foto corresponde a cada suite.
+1. Habitaciones: se muestran **por categoría, nunca por nombre** (no escribir los nombres individuales en
+   la interfaz ni en el código; el repo es público). 7 en total: Master Suite 1 · Jr Suite 1 · Deluxe Superior 2 ·
+   Deluxe 3 (`data/suites.ts`). Faltan datos reales por categoría (tamaño, vista, terraza, ocupación) para
+   ampliar `suites.items`, y confirmar qué foto corresponde a cada categoría.
 2. Reseñas reales: `weddings.testimonial` sigue entre corchetes. La Cappella usa la única reseña real
    del sitio Wix (Sam E.); agregar más reseñas reales cuando existan.
    Menús: al cambiar un PDF en `public/menus/`, actualizar `data/cappella-menus.ts` (el menú

@@ -10,7 +10,7 @@ export const es: Dictionary = {
   meta: {
     title: "BellView Historic Boutique Hotel & La Cappella · Puerto Vallarta",
     description:
-      "Siete suites con antigüedades y cocina italiana a la luz de las velas en La Cappella, frente a la Parroquia de Nuestra Señora de Guadalupe, en el histórico Gringo Gulch de Puerto Vallarta.",
+      "Siete habitaciones y suites con antigüedades y cocina italiana a la luz de las velas en La Cappella, frente a la Parroquia de Nuestra Señora de Guadalupe, en el histórico Gringo Gulch de Puerto Vallarta.",
   },
 
   topBar: {
@@ -23,7 +23,7 @@ export const es: Dictionary = {
   nav: {
     links: {
       laCappella: "La Cappella",
-      suites: "Suites",
+      suites: "Habitaciones",
       privateDinners: "Cenas privadas",
       weddings: "Bodas",
       gallery: "Galería",
@@ -45,9 +45,9 @@ export const es: Dictionary = {
     eyebrow: "Gringo Gulch · Centro histórico de Puerto Vallarta",
     title: "BellView, hotel boutique *histórico*",
     subtitle:
-      "Siete suites exclusivas con cama King en una casa histórica en la ladera de Gringo Gulch, llena de arte sacro y antigüedades, con vistas a la Parroquia de Guadalupe y a la bahía.",
+      "Siete habitaciones y suites exclusivas con cama King en una casa histórica en la ladera de Gringo Gulch, llena de arte sacro y antigüedades, con vistas a la Parroquia de Guadalupe y a la bahía.",
     ctaStay: "Reserve su estancia",
-    ctaSuites: "Conozca las suites",
+    ctaSuites: "Conozca las habitaciones",
     scroll: "Descubrir",
   },
 
@@ -68,7 +68,7 @@ export const es: Dictionary = {
     checkAvailability: "Ver disponibilidad",
     stayNote: "Mejor tarifa garantizada reservando directo.",
     stayMessage:
-      "Hola BellView, me gustaría consultar disponibilidad para una suite.\nLlegada: {checkIn}\nSalida: {checkOut}\nHuéspedes: {adults}",
+      "Hola BellView, me gustaría consultar disponibilidad para una habitación.\nLlegada: {checkIn}\nSalida: {checkOut}\nHuéspedes: {adults}",
     errors: {
       date: "Por favor elija una fecha.",
       dates: "Por favor elija sus fechas de llegada y salida.",
@@ -271,51 +271,41 @@ export const es: Dictionary = {
       "Desde las terrazas se ve, sobre los tejados rojos, la corona de la Parroquia de Nuestra Señora de Guadalupe, tan cerca que se escuchan las campanas y se ve la bahía volverse dorada al atardecer.",
     ],
     stats: [
-      { value: "7", label: "Suites con cama King" },
+      { value: "7", label: "Habitaciones y suites con cama King" },
       { value: "140", label: "Invitados para bodas" },
       { value: "3", label: "Años con la Llave MICHELIN" },
     ],
   },
 
   suites: {
-    eyebrow: "Las Suites",
-    title: "Siete suites, *siete historias.*",
+    eyebrow: "Habitaciones y suites",
+    title: "Siete habitaciones, *cuatro maneras de hospedarse.*",
     lead:
-      "Cada suite está amueblada de forma distinta, con antigüedades y arte, y todas tienen cama King y vista a la ciudad, la bahía o la Parroquia.",
-    prev: "Suite anterior",
-    next: "Suite siguiente",
+      "Cada habitación está amueblada de forma distinta, con antigüedades y arte, y todas tienen cama King. Elija la categoría que va con su estancia y nuestro concierge le asignará la habitación adecuada.",
+    summary: "{rooms} habitaciones · {categories} categorías",
+    prev: "Categoría anterior",
+    next: "Categoría siguiente",
     king: "Cama King",
-    enquire: "Consultar por esta suite",
-    enquireNote: "Suite: {name}",
-    views: { parroquia: "Vista a la Parroquia", bay: "Vista a la bahía", city: "Vista a la ciudad" },
+    unitOne: "{n} habitación",
+    unitOther: "{n} habitaciones",
+    enquire: "Consultar por esta categoría",
+    enquireNote: "Categoría de habitación: {name}",
     items: {
-      "suite-1": {
-        name: "[Suite Uno]",
-        text: "Madera tallada, arte sacro y un balcón privado frente a la corona de la Parroquia.",
+      master: {
+        name: "Master Suite",
+        text: "La suite insignia de la casa y la única de su tipo, amueblada con antigüedades y arte sacro.",
       },
-      "suite-2": {
-        name: "[Suite Dos]",
-        text: "Luz de la mañana sobre la bahía y una paleta suave de lino y oro viejo.",
+      junior: {
+        name: "Jr Suite",
+        text: "Nuestra única junior suite: la calma de una residencia privada, con muebles coloniales y detalles hechos a mano.",
       },
-      "suite-3": {
-        name: "[Suite Tres]",
-        text: "Azulejos artesanales, cama de hierro forjado y los tejados del centro en su ventana.",
+      deluxeSuperior: {
+        name: "Deluxe Superior",
+        text: "Dos habitaciones superiores, cada una decorada de forma distinta con antigüedades, arte y azulejos hechos a mano.",
       },
-      "suite-4": {
-        name: "[Suite Cuatro]",
-        text: "Nuestra suite más romántica, con una terraza frente al atardecer sobre el Pacífico.",
-      },
-      "suite-5": {
-        name: "[Suite Cinco]",
-        text: "Espejos antiguos, arcos coloniales y vistas tranquilas a la Sierra Madre.",
-      },
-      "suite-6": {
-        name: "[Suite Seis]",
-        text: "Una suite serena y luminosa, con vista a las campanas de Guadalupe.",
-      },
-      "suite-7": {
-        name: "[Suite Siete]",
-        text: "Amplia y apartada, con las luces de la ciudad abajo y la bahía al fondo.",
+      deluxe: {
+        name: "Deluxe",
+        text: "Tres habitaciones, cada una con su propio carácter, muebles coloniales y cama King.",
       },
     },
   },
@@ -330,7 +320,7 @@ export const es: Dictionary = {
       },
       roomService: {
         title: "Room service",
-        text: "Desayunos y platillos de la noche servidos en su suite.",
+        text: "Desayunos y platillos de la noche servidos en su habitación.",
       },
       pool: {
         title: "Alberca",
@@ -367,7 +357,7 @@ export const es: Dictionary = {
       {
         n: "03",
         title: "Preparativos",
-        text: "En nuestras suites los novios y su familia se preparan para el gran día.",
+        text: "En nuestras habitaciones y suites los novios y su familia se preparan para el gran día.",
       },
       {
         n: "04",
@@ -390,7 +380,7 @@ export const es: Dictionary = {
     filters: {
       all: "Todo",
       hotel: "Hotel",
-      suites: "Suites",
+      suites: "Habitaciones",
       cappella: "La Cappella",
       weddings: "Bodas",
       privateDinners: "Cenas privadas",
@@ -406,7 +396,7 @@ export const es: Dictionary = {
   gifts: {
     eyebrow: "Certificados de regalo",
     title: "Regale una velada *en BellView.*",
-    lead: "Regale una cena en La Cappella o una noche en una de nuestras suites.",
+    lead: "Regale una cena en La Cappella o una noche en una de nuestras habitaciones.",
     amountLabel: "Elija un monto (USD)",
     cardLabel: "Certificado de regalo",
     cta: "Solicitar certificado de {amount}",
@@ -422,7 +412,7 @@ export const es: Dictionary = {
     items: [
       {
         title: "Un edificio histórico",
-        text: "BellView es una casa histórica con escaleras en todo el edificio y sin elevador. Si subir escaleras le resulta difícil, escríbanos antes de reservar y le recomendaremos la suite más adecuada.",
+        text: "BellView es una casa histórica con escaleras en todo el edificio y sin elevador. Si subir escaleras le resulta difícil, escríbanos antes de reservar y le recomendaremos la habitación más adecuada.",
       },
       {
         title: "Las campanas de Guadalupe",
@@ -491,14 +481,14 @@ export const es: Dictionary = {
     ctaTitle: "Vea el atardecer *desde BellView.*",
     ctaText: "Reserve una mesa al atardecer en La Cappella o quédese con nosotros en el centro histórico.",
     ctaReserve: "Reservar mesa",
-    ctaStay: "Reservar suite",
+    ctaStay: "Reservar habitación",
   },
 
   footer: {
     tagline: "Hotel boutique histórico y La Cappella, en Gringo Gulch, Puerto Vallarta.",
     columns: { stay: "Hospedaje", cappella: "La Cappella", contact: "Contacto" },
     stayLinks: {
-      suites: "Las Suites",
+      suites: "Habitaciones y suites",
       amenities: "Durante su estancia",
       weddings: "Bodas",
       goodToKnow: "Bueno saber",

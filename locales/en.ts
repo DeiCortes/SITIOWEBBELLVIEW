@@ -12,7 +12,7 @@ export const en = {
   meta: {
     title: "BellView Historic Boutique Hotel & La Cappella · Puerto Vallarta",
     description:
-      "Seven antique-filled suites and candlelit Italian dining at La Cappella, overlooking the Church of Our Lady of Guadalupe in Puerto Vallarta's historic Gringo Gulch.",
+      "Seven antique-filled rooms and suites and candlelit Italian dining at La Cappella, overlooking the Church of Our Lady of Guadalupe in Puerto Vallarta's historic Gringo Gulch.",
   },
 
   topBar: {
@@ -25,7 +25,7 @@ export const en = {
   nav: {
     links: {
       laCappella: "La Cappella",
-      suites: "Suites",
+      suites: "Rooms",
       privateDinners: "Private dinners",
       weddings: "Weddings",
       gallery: "Gallery",
@@ -47,9 +47,9 @@ export const en = {
     eyebrow: "Gringo Gulch · Historic Puerto Vallarta",
     title: "BellView Historic *Boutique Hotel*",
     subtitle:
-      "Seven exclusive suites with king beds in a historic house on the hillside of Gringo Gulch, filled with sacred art and antiques, with views over the Parroquia de Guadalupe and the bay.",
+      "Seven exclusive rooms and suites with king beds in a historic house on the hillside of Gringo Gulch, filled with sacred art and antiques, with views over the Parroquia de Guadalupe and the bay.",
     ctaStay: "Book your stay",
-    ctaSuites: "Discover the suites",
+    ctaSuites: "Discover the rooms",
     scroll: "Discover",
   },
 
@@ -70,7 +70,7 @@ export const en = {
     checkAvailability: "Check availability",
     stayNote: "Best rate guaranteed when you book direct.",
     stayMessage:
-      "Hello BellView, I would like to check availability for a suite.\nCheck-in: {checkIn}\nCheck-out: {checkOut}\nGuests: {adults}",
+      "Hello BellView, I would like to check availability for a room.\nCheck-in: {checkIn}\nCheck-out: {checkOut}\nGuests: {adults}",
     errors: {
       date: "Please choose a date.",
       dates: "Please choose your check-in and check-out dates.",
@@ -274,51 +274,41 @@ export const en = {
       "From the terraces you can see over the red-tiled roofs to the crown of the Parroquia de Nuestra Señora de Guadalupe, close enough to hear the bells and to watch the bay turn gold at dusk.",
     ],
     stats: [
-      { value: "7", label: "Suites with king beds" },
+      { value: "7", label: "Rooms & suites, all with king beds" },
       { value: "140", label: "Guests for weddings" },
       { value: "3", label: "Years with the MICHELIN Key" },
     ],
   },
 
   suites: {
-    eyebrow: "The Suites",
-    title: "Seven suites, *seven stories.*",
+    eyebrow: "Rooms & Suites",
+    title: "Seven rooms, *four ways to stay.*",
     lead:
-      "Each suite is furnished differently, with antiques and art, and each has a king bed and a view over the city, the bay or the Parroquia.",
-    prev: "Previous suite",
-    next: "Next suite",
+      "Every room is furnished differently, with antiques and art, and every one has a king bed. Choose the category that suits your stay and our concierge will match you with the right room.",
+    summary: "{rooms} rooms · {categories} categories",
+    prev: "Previous category",
+    next: "Next category",
     king: "King bed",
-    enquire: "Enquire about this suite",
-    enquireNote: "Suite: {name}",
-    views: { parroquia: "Parroquia view", bay: "Bay view", city: "City view" },
+    unitOne: "{n} room",
+    unitOther: "{n} rooms",
+    enquire: "Ask about this category",
+    enquireNote: "Room category: {name}",
     items: {
-      "suite-1": {
-        name: "[Suite One]",
-        text: "Carved wood, sacred art and a private balcony facing the Parroquia's crown.",
+      master: {
+        name: "Master Suite",
+        text: "The house's signature suite and the only one of its kind, furnished with antiques and sacred art.",
       },
-      "suite-2": {
-        name: "[Suite Two]",
-        text: "Morning light over the bay and a soft palette of linen and old gold.",
+      junior: {
+        name: "Jr Suite",
+        text: "Our single junior suite: the calm of a private residence, with colonial furniture and handmade details.",
       },
-      "suite-3": {
-        name: "[Suite Three]",
-        text: "Handmade tiles, a wrought-iron bed and the rooftops of the old town at your window.",
+      deluxeSuperior: {
+        name: "Deluxe Superior",
+        text: "Two superior rooms, each decorated differently with antiques, art and handmade tiles.",
       },
-      "suite-4": {
-        name: "[Suite Four]",
-        text: "Our most romantic suite, with a terrace facing the sunset over the Pacific.",
-      },
-      "suite-5": {
-        name: "[Suite Five]",
-        text: "Antique mirrors, colonial arches and quiet views of the Sierra Madre.",
-      },
-      "suite-6": {
-        name: "[Suite Six]",
-        text: "A calm, light-filled suite looking out to the bells of Guadalupe.",
-      },
-      "suite-7": {
-        name: "[Suite Seven]",
-        text: "Spacious and secluded, with city lights below and the bay beyond.",
+      deluxe: {
+        name: "Deluxe",
+        text: "Three rooms, each with its own character, colonial furniture and a king bed.",
       },
     },
   },
@@ -333,7 +323,7 @@ export const en = {
       },
       roomService: {
         title: "Room service",
-        text: "Breakfast and evening dishes brought to your suite.",
+        text: "Breakfast and evening dishes brought to your room.",
       },
       pool: {
         title: "Pool",
@@ -370,7 +360,7 @@ export const en = {
       {
         n: "03",
         title: "Getting ready",
-        text: "Our suites are where the couple and their family prepare for the day.",
+        text: "Our rooms and suites are where the couple and their family prepare for the day.",
       },
       {
         n: "04",
@@ -393,7 +383,7 @@ export const en = {
     filters: {
       all: "All",
       hotel: "Hotel",
-      suites: "Suites",
+      suites: "Rooms",
       cappella: "La Cappella",
       weddings: "Weddings",
       privateDinners: "Private dinners",
@@ -409,7 +399,7 @@ export const en = {
   gifts: {
     eyebrow: "Gift certificates",
     title: "Give an evening *at BellView.*",
-    lead: "Give someone dinner at La Cappella or a night in one of our suites.",
+    lead: "Give someone dinner at La Cappella or a night in one of our rooms.",
     amountLabel: "Choose an amount (USD)",
     cardLabel: "Gift certificate",
     cta: "Request a {amount} certificate",
@@ -425,7 +415,7 @@ export const en = {
     items: [
       {
         title: "A historic building",
-        text: "BellView is a historic house with stairs throughout and no elevator. If climbing stairs is difficult for you, please write to us before booking and we will recommend the most suitable suite.",
+        text: "BellView is a historic house with stairs throughout and no elevator. If climbing stairs is difficult for you, please write to us before booking and we will recommend the most suitable room.",
       },
       {
         title: "The bells of Guadalupe",
@@ -494,14 +484,14 @@ export const en = {
     ctaTitle: "Watch the sun set *from BellView.*",
     ctaText: "Reserve a sunset table at La Cappella or stay with us in the old town.",
     ctaReserve: "Reserve a table",
-    ctaStay: "Book your suite",
+    ctaStay: "Book your room",
   },
 
   footer: {
     tagline: "Historic boutique hotel & La Cappella, in Gringo Gulch, Puerto Vallarta.",
     columns: { stay: "Stay", cappella: "La Cappella", contact: "Contact" },
     stayLinks: {
-      suites: "The Suites",
+      suites: "Rooms & Suites",
       amenities: "During your stay",
       weddings: "Weddings",
       goodToKnow: "Good to know",

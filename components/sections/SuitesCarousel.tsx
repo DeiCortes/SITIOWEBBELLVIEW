@@ -2,14 +2,15 @@
 
 import { useRef, useState } from "react";
 import { Photo } from "@/components/ui/Photo";
-import { ArrowLeft, ArrowRight, BedDouble, Building2, Church, Waves } from "lucide-react";
+import { ArrowLeft, ArrowRight, BedDouble, DoorOpen } from "lucide-react";
 import { ConciergeLink } from "@/components/ui/ConciergeLink";
-import { suites, type SuiteView } from "@/data/suites";
+import { suiteCategories as suites } from "@/data/suites";
 import { fmt, type Dictionary, type Locale } from "@/lib/i18n";
 
-const viewIcons: Record<SuiteView, typeof Church> = { parroquia: Church, bay: Waves, city: Building2 };
-
-/** Scroll-snap carousel: native swipe on touch, arrow buttons on desktop. */
+/**
+ * Room categories in a scroll-snap carousel: native swipe on touch, arrow buttons on desktop.
+ * Each card shows the category and its number of rooms, never individual room names.
+ */
 export function SuitesCarousel({ lang, t }: { lang: Locale; t: Dictionary["suites"] }) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
@@ -68,9 +69,9 @@ export function SuitesCarousel({ lang, t }: { lang: Locale; t: Dictionary["suite
         onScroll={onScroll}
         className="carousel-track scrollbar-none flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 md:gap-7"
       >
-        {suites.map((suite, i) => {
+        {suites.map((suite) => {
           const copy = t.items[suite.id];
-          const ViewIcon = viewIcons[suite.view];
+          const units = fmt(suite.units === 1 ? t.unitOne : t.unitOther, { n: suite.units });
           return (
             <li key={suite.id} className="group w-[84%] shrink-0 snap-start sm:w-[58%] lg:w-[38%] xl:w-[31%]">
               <article>
@@ -82,15 +83,12 @@ export function SuitesCarousel({ lang, t }: { lang: Locale; t: Dictionary["suite
                     sizes="(min-width: 1280px) 30vw, (min-width: 1024px) 38vw, (min-width: 640px) 58vw, 84vw"
                     className="object-cover transition-transform duration-[1.2s] ease-(--ease-luxe) group-hover:scale-105"
                   />
-                  <span className="absolute left-4 top-4 bg-white/90 px-3 py-1.5 font-serif text-lg italic text-wine">
-                    {pad(i + 1)}
-                  </span>
                 </div>
                 <div className="pt-6">
                   <div className="flex flex-wrap gap-x-5 gap-y-2 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-muted">
                     <span className="flex items-center gap-1.5">
-                      <ViewIcon aria-hidden className="size-3.5 text-wine" />
-                      {t.views[suite.view]}
+                      <DoorOpen aria-hidden className="size-3.5 text-wine" />
+                      {units}
                     </span>
                     <span className="flex items-center gap-1.5">
                       <BedDouble aria-hidden className="size-3.5 text-wine" />

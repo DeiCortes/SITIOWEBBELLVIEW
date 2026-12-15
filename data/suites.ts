@@ -1,22 +1,23 @@
 import { media, type MediaItem } from "@/data/media";
 
 /**
- * The seven suites. Names and descriptions live in locales/{en,es}.ts under `suites.items[id]`;
- * photos live in data/media.ts (`media.suites`, same order).
+ * The hotel's 7 rooms, presented by category only. Individual room names are deliberately not
+ * shown on the site (nor stored here): each card shows the category, how many rooms it has and
+ * its description (locales/{en,es}.ts → `suites.items[id]`).
+ *
+ * Distribution confirmed by management: Master Suite 1 · Jr Suite 1 · Deluxe Superior 2 · Deluxe 3.
+ * The photo of each category is provisional until the hotel confirms which room each shows.
  */
-export type SuiteView = "parroquia" | "bay" | "city";
-export type SuiteId = "suite-1" | "suite-2" | "suite-3" | "suite-4" | "suite-5" | "suite-6" | "suite-7";
+export type SuiteCategoryId = "master" | "junior" | "deluxeSuperior" | "deluxe";
 
-export type Suite = { id: SuiteId; view: SuiteView; image: MediaItem };
+export type SuiteCategory = { id: SuiteCategoryId; units: number; image: MediaItem };
 
-const views: Array<[SuiteId, SuiteView]> = [
-  ["suite-1", "parroquia"],
-  ["suite-2", "bay"],
-  ["suite-3", "city"],
-  ["suite-4", "bay"],
-  ["suite-5", "city"],
-  ["suite-6", "parroquia"],
-  ["suite-7", "city"],
+export const suiteCategories: SuiteCategory[] = [
+  { id: "master", units: 1, image: media.suites[0] },
+  { id: "junior", units: 1, image: media.suites[1] },
+  { id: "deluxeSuperior", units: 2, image: media.suites[5] },
+  { id: "deluxe", units: 3, image: media.suites[4] },
 ];
 
-export const suites: Suite[] = views.map(([id, view], i) => ({ id, view, image: media.suites[i] }));
+/** 7: shown in the section's summary; keep it in sync with the welcome stat and StructuredData. */
+export const totalRooms = suiteCategories.reduce((sum, c) => sum + c.units, 0);
