@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Original HEVC master of the hero video (site uses the H.264 hero.mp4)
 /public/video/*.mov
+
+# Original, full-size media kept locally only (may carry client names / EXIF)
+/media-originals/
