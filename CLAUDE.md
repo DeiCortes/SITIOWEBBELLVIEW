@@ -104,7 +104,8 @@ wine-dark (certificados) → white → pearl → white → CTA (foto) → footer
 
 ### Logo
 
-`/public/logos/bellview-logo.png` (escudo con corona, PNG transparente, vino). Se usa con
+`/public/logos/bellview-logo-hd.png` (escudo con corona, PNG transparente, 522×400, tomado del sitio
+Wix; `bellview-logo.png` de 102×80 queda como respaldo; ruta y tamaño en `site.logo`). Se usa con
 `<Logo />` (`components/layout/Logo.tsx`); `variant="light"` lo vuelve blanco con un filtro CSS
 para fondos vino (footer). Si falta el archivo, cae a un logotipo de texto.
 ### Tipografía
@@ -150,19 +151,23 @@ Todo se desactiva con `prefers-reduced-motion`.
 ## Medios (`public/`)
 
 ```
-public/logos/bellview-logo.png      Escudo oficial
+public/logos/bellview-logo-hd.png   Escudo oficial (alta resolución)
 public/video/hero.mp4               Video del hero (H.264, sin audio, faststart), versionado en git
 public/video/hero.mov               Original HEVC (ignorado por git; Chrome/Firefox en Windows no lo reproducen)
-public/images/hero/                 hero-aerial.jpg (póster del video)
-public/images/hotel/                terrace, balcony, sunset, parroquia-night (+ pendientes: room-service, pool, concierge)
-public/images/lacappella/           terrace-sunset, dining-room, violin, sunset-table, private-dinner(-detail)
-                                    (+ pendientes: dish, menu-dinner, menu-wine, menu-cocktails, menu-desserts, menu-special)
-public/images/suites/               suite-1.jpg … suite-7.jpg (pendientes)
-public/images/weddings/             ceremony, reception, couple, details (pendientes)
-public/images/gallery/              gallery-01.jpg … gallery-07.jpg (pendientes)
+public/menus/*.pdf                  Menús reales (dinner, wine, cocktails, desserts, special) bajados de Wix
+public/images/hero/                 hero-aerial.jpg (póster del video, fotograma de hero.mov)
+public/images/hotel/                vistas, alberca, room service, concierge, arte sacro…
+public/images/lacappella/           restaurante, menu-*.jpg (fotos de cada menú), pd-* (cenas privadas)
+public/images/suites/               suite-1.jpg … suite-7.jpg (+ suite-extra-*)
+public/images/weddings/             ceremony, reception, couple, details + extras de galería
+public/images/gallery/              libre para fotos solo de galería
 ```
 
-Las fotos existentes son fotogramas extraídos de `hero.mov`. Para convertir un video nuevo:
+Las fotos vienen del sitio Wix actual en resolución original (y algunas del prototipo en Railway),
+recodificadas a JPG de máx. 2400 px sin EXIF. Para repetir la importación o cambiar qué foto va
+dónde: `scripts/media-import/` (crawl.mjs → download.mjs → convert.ps1, mapa en `map.json`).
+
+Para convertir un video nuevo:
 `ffmpeg -i entrada.mov -an -c:v libx264 -preset slow -crf 25 -pix_fmt yuv420p -movflags +faststart public/video/hero.mp4`.
 
 ## Integraciones
@@ -176,17 +181,16 @@ Las fotos existentes son fotogramas extraídos de `hero.mov`. Para convertir un 
 - **Preselección del Concierge**: cualquier botón puede usar `<ConciergeLink category="..." notes="...">`
   (o `presetConcierge()` de `lib/concierge.ts`). Categorías: `dinner`, `privateDinner`, `stay`,
   `wedding`, `gift`.
-- **Menús**: en `data/menus.ts`, `pdfUrl` (por idioma, p. ej. `/menus/dinner-en.pdf` en `/public`)
-  o `externalUrl` muestran un botón en el modal.
+- **Menús**: en `data/menus.ts`, `pdfUrl` (por idioma; hoy `/menus/<menú>.pdf`, el mismo archivo en
+  EN y ES) o `externalUrl` muestran un botón en el modal.
 - **Mapa**: iframe de Google Maps sin API key (`site.maps.embed`).
 
 ## Contenido pendiente de reemplazar
 
-1. Fotos pendientes (ver "Medios"): suites, bodas, galería, room service, alberca, concierge,
-   platillo y fotos de menús. Copiarlas con el nombre indicado o cambiar `src` en `data/media.ts`
-   y actualizar `alt` EN/ES.
-2. Nombres y descripciones reales de las 7 suites (`locales/*.ts → suites.items`) y su vista
-   (`data/suites.ts`).
-3. Reseñas reales (`cappella.testimonial`, `weddings.testimonial`), entre corchetes hoy.
-4. Menús reales (PDF o enlace) en `data/menus.ts`.
-5. Logo en mayor resolución o SVG (el PNG actual mide 102×80 px).
+1. Nombres y descripciones reales de las 7 suites (`locales/*.ts → suites.items`) y su vista
+   (`data/suites.ts`); confirmar qué foto corresponde a cada suite.
+2. Reseñas reales (`cappella.testimonial`, `weddings.testimonial`), entre corchetes hoy.
+3. Platillos de muestra en `data/menus.ts` (`items`): son ilustrativos; los PDFs reales ya están enlazados.
+4. Fotos en baja resolución (1000 px) que convendría reemplazar: `hotel/concierge.jpg`,
+   `suites/suite-extra-2.jpg`, `weddings/tower-embrace|kiss|stairs|bride-bw|bride-tower.jpg`.
+5. Logo en SVG (hoy PNG 522×400).

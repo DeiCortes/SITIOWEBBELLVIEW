@@ -54,7 +54,8 @@ export const site = {
     tiktok: "https://www.tiktok.com/@bellviewhotelboutique",
   },
 
-  logo: { src: "/logos/bellview-logo.png", width: 102, height: 80 },
+  /** Crest taken from the Wix site at 1920 px and trimmed (the original 102×80 PNG stays in /logos as a backup). */
+  logo: { src: "/logos/bellview-logo-hd.png", width: 522, height: 400 },
 
   dining: {
     times: ["17:00", "17:30", "18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00"],

@@ -6,7 +6,7 @@ import { site } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 /**
- * Official BellView crest from /public/logos/bellview-logo.png.
+ * Official BellView crest (path and size in data/site.ts → logo).
  * `variant="light"` turns the wine crest white (for wine backgrounds) with a CSS filter.
  * Falls back to a typographic wordmark if the file is missing.
  */
